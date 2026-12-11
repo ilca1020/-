@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Globe Circle -->
+    <path
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="2.6"
+        android:fillColor="#00000000"
+        android:pathData="M54,54m-24,0a24,24 0,1 1,48 0a24,24 0,1 1,-48 0" />
+    <!-- Meridians & Parallels -->
+    <path
+        android:strokeColor="#38BDF8"
+        android:strokeAlpha="0.55"
+        android:strokeWidth="1.8"
+        android:fillColor="#00000000"
+        android:pathData="M31,46h46M31,62h46M54,30a32,32 0,0 1,0 48M54,30a32,32 0,0 0,0 48" />
+    <!-- Amber Aiming Crosshair Ring -->
+    <path
+        android:strokeColor="#F59E0B"
+        android:strokeWidth="3.2"
+        android:fillColor="#00000000"
+        android:pathData="M54,54m-11,0a11,11 0,1 1,22 0a11,11 0,1 1,-22 0" />
+    <!-- Crosshair Ticks -->
+    <path
+        android:strokeColor="#EEF5FC"
+        android:strokeWidth="3.0"
+        android:strokeLineCap="round"
+        android:pathData="M54,35L54,41M54,67L54,73M35,54L41,54M67,54L73,54" />
+    <!-- Center Bullseye Dot -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M54,54m-3.2,0a3.2,3.2 0,1 1,6.4 0a3.2,3.2 0,1 1,-6.4 0" />
+</vector>

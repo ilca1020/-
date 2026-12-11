@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>卫星躲猫猫 · 全球无字地球寻踪</title>
+  <link rel="stylesheet" href="./vendor/leaflet.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-shell" id="app-shell">
+    <!-- Full-bleed Unlabeled Hybrid Satellite Earth -->
+    <div id="map" class="map-stage" aria-label="全球无字卫星地图"></div>
+    <div class="map-vignette" aria-hidden="true"></div>
+
+    <!-- Top Floating Command Bar -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="brand-chip">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3.6 9h16.8M3.6 15h16.8"></path>
+            <path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18Z"></path>
+          </svg>
+          <h1 class="brand-title">卫星躲猫猫</h1>
+        </div>
+
+        <div class="top-right-group">
+          <nav class="mode-tabs" role="tablist" aria-label="游戏模式">
+            <button type="button" class="mode-tab" role="tab" id="tab-seek" aria-selected="true">奇观抓捕</button>
+            <button type="button" class="mode-tab" role="tab" id="tab-hide" aria-selected="false">我来躲藏</button>
+            <button type="button" class="mode-tab" role="tab" id="tab-code" aria-selected="false">暗号对战</button>
+          </nav>
+
+          <button type="button" class="help-icon-btn" id="btn-open-help" aria-label="玩法指南" title="玩法指南">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M9.6 9.3a2.6 2.6 0 0 1 4.9 1.1c0 1.8-2.5 2.2-2.5 3.6"></path>
+              <circle cx="12" cy="17.2" r="0.7" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Precision Optical Satellite Recon Scope -->
+    <aside class="recon-scope" id="recon-scope" aria-label="藏身点卫星侦察镜">
+      <div class="scope-canvas-wrap" id="scope-toggle-area" title="点击放大或收起侦察视野">
+        <canvas id="clue-canvas" class="scope-canvas" width="384" height="384"></canvas>
+        <div class="scope-loading is-hidden" id="scope-loading">
+          <span>卫星成像中...</span>
+        </div>
+        <div class="scope-badge-bar">
+          <span class="scope-pill tabular" id="scope-zoom-pill">近景 Z16</span>
+          <span class="scope-expand-hint" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </span>
+        </div>
+      </div>
+      <div class="scope-footer">
+        <div class="scope-meta-row">
+          <div class="alt-dots" id="alt-dots" aria-hidden="true">
+            <span class="alt-dot is-unlocked is-active"></span>
+            <span class="alt-dot"></span>
+            <span class="alt-dot"></span>
+          </div>
+          <span class="scope-tap-cue" id="scope-tap-cue">点图放大</span>
+        </div>
+        <p class="scope-hint-text" id="scope-hint-text">观察地表纹理与建筑形态锁定位点</p>
+        <div class="scope-controls">
+          <div class="camo-tags" id="scope-camo-tags"></div>
+          <div class="altitude-tabs" role="group" aria-label="侦察高度切换">
+            <button type="button" class="altitude-btn is-active" data-alt="0" id="alt-btn-0">近景细节</button>
+            <button type="button" class="altitude-btn" data-alt="1" id="alt-btn-1" disabled>街区 (1针)</button>
+            <button type="button" class="altitude-btn" data-alt="2" id="alt-btn-2" disabled>地貌 (3针)</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right-Edge Single-Thumb Zoom Pill & Globe Reset -->
+    <div class="map-quick-rail" aria-label="视野控制">
+      <div class="rail-zoom-group" role="group" aria-label="地图缩放">
+        <button type="button" class="rail-btn rail-zoom-btn" id="btn-zoom-in" aria-label="放大卫星图">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+        <div class="rail-divider" aria-hidden="true"></div>
+        <button type="button" class="rail-btn rail-zoom-btn" id="btn-zoom-out" aria-label="缩小卫星图">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+      <button type="button" class="rail-btn rail-reset-btn" id="btn-reset-globe" aria-label="回到全球俯瞰视野" title="回到全球视野">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3.6 12h16.8"></path>
+          <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Living Center Orbital Aiming Reticle & Shockwave Pulse (High-Contrast Dual-Stroke Halo) -->
+    <div class="aim-overlay" aria-hidden="true">
+      <div class="radar-pulse-ring" id="radar-pulse-ring"></div>
+      <svg class="aim-svg" viewBox="0 0 72 72" fill="none">
+        <!-- Dark contrast halo behind all strokes for bright desert/snow legibility -->
+        <g class="aim-brackets" stroke="rgba(6, 12, 20, 0.78)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 23V14H23"></path>
+          <path d="M49 14H58V23"></path>
+          <path d="M14 49V58H23"></path>
+          <path d="M49 58H58V49"></path>
+        </g>
+        <g class="aim-brackets" stroke="#f1f6fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 23V14H23"></path>
+          <path d="M49 14H58V23"></path>
+          <path d="M14 49V58H23"></path>
+          <path d="M49 58H58V49"></path>
+        </g>
+        <circle cx="36" cy="36" r="14" stroke="rgba(6, 12, 20, 0.78)" stroke-width="4.4"></circle>
+        <circle cx="36" cy="36" r="14" stroke="#f59e0b" stroke-width="2.1"></circle>
+        <line x1="36" y1="15" x2="36" y2="21" stroke="rgba(6, 12, 20, 0.75)" stroke-width="4" stroke-linecap="round"></line>
+        <line x1="36" y1="51" x2="36" y2="57" stroke="rgba(6, 12, 20, 0.75)" stroke-width="4" stroke-linecap="round"></line>
+        <line x1="15" y1="36" x2="21" y2="36" stroke="rgba(6, 12, 20, 0.75)" stroke-width="4" stroke-linecap="round"></line>
+        <line x1="51" y1="36" x2="57" y2="36" stroke="rgba(6, 12, 20, 0.75)" stroke-width="4" stroke-linecap="round"></line>
+        <line x1="36" y1="15" x2="36" y2="21" stroke="#fbbf24" stroke-width="1.9" stroke-linecap="round"></line>
+        <line x1="36" y1="51" x2="36" y2="57" stroke="#fbbf24" stroke-width="1.9" stroke-linecap="round"></line>
+        <line x1="15" y1="36" x2="21" y2="36" stroke="#fbbf24" stroke-width="1.9" stroke-linecap="round"></line>
+        <line x1="51" y1="36" x2="57" y2="36" stroke="#fbbf24" stroke-width="1.9" stroke-linecap="round"></line>
+        <circle cx="36" cy="36" r="3.6" fill="rgba(6, 12, 20, 0.85)"></circle>
+        <circle cx="36" cy="36" r="2.3" fill="#fbbf24"></circle>
+      </svg>
+    </div>
+
+    <!-- Bottom Thumb Command Deck (Toast anchored relative to deck top: zero overlap at any deck height) -->
+    <section class="bottom-deck" aria-label="操作面板">
+      <div class="status-toast is-hidden" id="status-toast" role="status" aria-live="polite"></div>
+      <div class="deck-status-row">
+        <div class="target-header-inline">
+          <button type="button" class="target-name-btn" id="btn-open-wonders" title="切换关卡或查看目标">
+            <span id="current-stage-label">关卡 1/12 · 故宫</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+        <div class="ammo-pips" id="ammo-pips" aria-label="雷达针剩余与热力状态"></div>
+      </div>
+
+      <div class="telemetry-row">
+        <span class="coord-readout tabular" id="coord-readout">35.00°N 105.00°E · Z3</span>
+        <span class="delta-badge is-hidden tabular" id="delta-badge"></span>
+      </div>
+
+      <!-- Seek Mode Deck Body -->
+      <div id="seek-deck-body">
+        <div class="ping-strip is-empty" id="ping-strip" aria-label="雷达探测记录"></div>
+
+        <div class="slice-bar is-hidden" id="slice-bar">
+          <button type="button" class="slice-choice-btn" id="btn-slice-ns">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <polyline points="9 7 12 4 15 7"></polyline>
+              <polyline points="9 17 12 20 15 17"></polyline>
+            </svg>
+            <span>南北切割</span>
+          </button>
+          <button type="button" class="slice-choice-btn" id="btn-slice-ew">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="4" x2="12" y2="20"></line>
+              <polyline points="7 9 4 12 7 15"></polyline>
+              <polyline points="17 9 20 12 17 15"></polyline>
+            </svg>
+            <span>东西切割</span>
+          </button>
+        </div>
+
+        <div class="deck-actions">
+          <button type="button" class="btn-secondary tabular" id="btn-fog-skill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <line x1="3" y1="12" x2="21" y2="12" stroke-dasharray="3 3"></line>
+            </svg>
+            <span id="fog-btn-text">迷雾切割 (2)</span>
+          </button>
+
+          <button type="button" class="btn-primary tabular" id="btn-drop-pin">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="8"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+              <line x1="12" y1="2" x2="12" y2="5"></line>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
+            <span id="pin-btn-text">发射雷达针 (6)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hide Mode Deck Body -->
+      <div id="hide-deck-body" style="display: none;">
+        <p class="hide-guide-text">拖动缩放卫星地球，将准星对准奇特建筑、岛屿或地貌后锁定藏身</p>
+        <div class="deck-actions">
+          <button type="button" class="btn-secondary" id="btn-random-spot">随机灵感点</button>
+          <button type="button" class="btn-primary" id="btn-lock-hide">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"></path>
+              <circle cx="12" cy="10" r="2.5"></circle>
+            </svg>
+            <span>锁定此处藏身</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sheet 1: Hide Camouflage & Share Setup -->
+    <div class="sheet-backdrop is-hidden" id="sheet-hide-setup" role="dialog" aria-modal="true" aria-labelledby="hide-sheet-title">
+      <div class="sheet-panel">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title" id="hide-sheet-title">布置藏身伪装与暗号</h2>
+          <button type="button" class="icon-close-btn" data-close-sheet="sheet-hide-setup" aria-label="关闭面板">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <p class="terrain-warning is-hidden" id="terrain-warning">
+          当前位置疑似纯水面或缺少地面纹理，朋友可能极难推理，建议换个有海岸、岛屿或建筑的位置。
+        </p>
+
+        <div class="preview-row">
+          <canvas id="hide-preview-canvas" class="hide-preview-canvas" width="256" height="256"></canvas>
+          <div class="preview-meta">
+            <p class="preview-note">左侧是抓捕者初始能看到的局部无字卫星视野，真实经纬度已自动隐藏。</p>
+            <span class="scope-pill tabular" id="hide-preview-coord">Z16 局部侦察窗</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label class="field-label" for="input-hide-hint">留一句暗号提示（选填）</label>
+            <span class="char-counter tabular" id="hint-char-counter">0 / 24</span>
+          </div>
+          <input type="text" id="input-hide-hint" class="text-input" maxlength="24" placeholder="例如：沙漠边上的神秘圆形屋顶" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-hide-author">你的代号（选填）</label>
+          <input type="text" id="input-hide-author" class="text-input" maxlength="12" placeholder="例如：高空潜伏者" />
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">抓捕判定范围（难度）</span>
+          <div class="segmented-row" id="radius-group">
+            <button type="button" class="seg-btn is-active" data-radius="25">休闲 25 km</button>
+            <button type="button" class="seg-btn" data-radius="10">标准 10 km</button>
+            <button type="button" class="seg-btn" data-radius="3">硬核 3 km</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">反侦察视觉干扰</span>
+          <div class="toggle-grid">
+            <button type="button" class="toggle-btn" id="toggle-rotate" aria-pressed="false">
+              <span>方向打乱</span>
+              <span class="tabular" id="rotate-label">0°</span>
+            </button>
+            <button type="button" class="toggle-btn" id="toggle-mono" aria-pressed="false">
+              <span>黑白侦察照</span>
+              <span id="mono-label">关</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sheet-btn-stack">
+          <button type="button" class="btn-primary" id="btn-pass-play">同手机递给身旁朋友开抓</button>
+          <button type="button" class="btn-secondary" id="btn-copy-challenge">生成并分享微信挑战口令</button>
+        </div>
+
+        <div class="share-result-box is-hidden" id="share-result-box">
+          <p class="share-code-preview" id="share-code-preview"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sheet 2: Paste Friend's Secret Code -->
+    <div class="sheet-backdrop is-hidden" id="sheet-code-entry" role="dialog" aria-modal="true" aria-labelledby="code-sheet-title">
+      <div class="sheet-panel">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title" id="code-sheet-title">粘贴好友躲猫猫暗号</h2>
+          <button type="button" class="icon-close-btn" data-close-sheet="sheet-code-entry" aria-label="关闭面板">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-paste-code">将微信好友发来的整段挑战文字或 whs1 暗号码粘贴在下方</label>
+          <input type="text" id="input-paste-code" class="text-input" placeholder="粘贴包含 whs1.... 的挑战口令或链接" />
+        </div>
+
+        <div class="sheet-btn-stack">
+          <button type="button" class="btn-primary" id="btn-start-code-hunt">立即展开卫星搜捕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sheet 3: Satellite Wonders Level Picker -->
+    <div class="sheet-backdrop is-hidden" id="sheet-wonders" role="dialog" aria-modal="true" aria-labelledby="wonders-sheet-title">
+      <div class="sheet-panel">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title" id="wonders-sheet-title">全球卫星奇观寻踪</h2>
+          <button type="button" class="icon-close-btn" data-close-sheet="sheet-wonders" aria-label="关闭面板">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="wonders-progress">
+          <div class="wonders-progress-head">
+            <span>全球奇观探索进度</span>
+            <span class="tabular" id="wonders-progress-text">0 / 12</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="wonders-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="wonders-grid" id="wonders-grid"></div>
+      </div>
+    </div>
+
+    <!-- Sheet 4: Round Settlement / Reveal -->
+    <div class="sheet-backdrop is-hidden" id="sheet-result" role="dialog" aria-modal="true" aria-labelledby="result-sheet-title">
+      <div class="sheet-panel">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title" id="result-sheet-title">成功锁定目标</h2>
+          <button type="button" class="icon-close-btn" data-close-sheet="sheet-result" aria-label="关闭面板">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="result-hero-row">
+          <div class="result-emblem" id="result-emblem" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div class="result-metrics">
+            <span class="result-distance tabular" id="result-distance">1.2 km</span>
+            <span class="result-steps tabular" id="result-steps">第 3/6 针成功锁定</span>
+          </div>
+        </div>
+
+        <div class="result-trail" id="result-trail"></div>
+        <p class="result-story" id="result-story"></p>
+
+        <div class="sheet-btn-stack">
+          <button type="button" class="btn-primary" id="btn-next-round">挑战下一处卫星奇观</button>
+          <button type="button" class="btn-secondary" id="btn-copy-score">分享本局抓捕战绩</button>
+          <button type="button" class="btn-secondary" id="btn-go-hide-counter">我也藏一个地点反击好友</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sheet 5: Quick Onboarding Guide -->
+    <div class="sheet-backdrop is-hidden" id="sheet-help" role="dialog" aria-modal="true" aria-labelledby="help-sheet-title">
+      <div class="sheet-panel">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title" id="help-sheet-title">卫星躲猫猫玩法说明</h2>
+          <button type="button" class="icon-close-btn" data-close-sheet="sheet-help" aria-label="关闭面板">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <ol class="guide-list">
+          <li class="guide-step">
+            <span class="guide-num tabular">1</span>
+            <div>
+              <p class="guide-step-title">点击左上角侦察镜观察地貌</p>
+              <p class="guide-step-desc">全球卫星图已隐藏一切地名与道路文字。轻点左上角侦察镜可放大细节、查看动态比例尺，并随探针逐步解锁街区与山川视野。</p>
+            </div>
+          </li>
+          <li class="guide-step">
+            <span class="guide-num tabular">2</span>
+            <div>
+              <p class="guide-step-title">中央准星瞄准 · 冷热雷达与迷雾切割</p>
+              <p class="guide-step-desc">自由拖拽缩放地球不会误触。用 6 发雷达针测距追热（160 km 内开启测距环），配合 2 次南北/东西迷雾切割步步封锁半个地球。</p>
+            </div>
+          </li>
+          <li class="guide-step">
+            <span class="guide-num tabular">3</span>
+            <div>
+              <p class="guide-step-title">切至「我来躲藏」与好友对战</p>
+              <p class="guide-step-desc">躲到地球任何奇特屋顶或岛屿，设置方向旋转或黑白伪装，直接把手机递给身旁朋友抓，或一键分享加密暗号口令发到微信群。</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="sheet-btn-stack">
+          <button type="button" class="btn-primary" data-close-sheet="sheet-help">知道了，立即开始</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="./vendor/leaflet.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

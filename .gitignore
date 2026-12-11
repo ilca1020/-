@@ -1,0 +1,14 @@
+# Android private signing keystores & v4 signature sidecars (NEVER commit private keys)
+android/*.p12
+android/*.jks
+android/*.keystore
+android/build/
+dist/*.idsig
+
+# Local Impeccable scratch / live configs
+.impeccable/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log
