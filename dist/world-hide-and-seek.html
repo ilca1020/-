@@ -1009,11 +1009,30 @@ button:disabled {
 .scope-pill {
   padding: 4px 8px;
   border-radius: 7px;
-  background: rgba(7, 13, 21, 0.84);
+  background: rgba(7, 13, 21, 0.86);
   color: var(--ink-primary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.scope-camo-pill {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: rgba(190, 24, 93, 0.9);
+  color: #fff1f2;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.scope-camo-pill.is-hidden {
+  display: none;
 }
 
 .scope-expand-hint {
@@ -1054,7 +1073,7 @@ button:disabled {
 }
 
 .alt-dot {
-  width: 14px;
+  width: 11px;
   height: 4px;
   border-radius: 2px;
   background: rgba(134, 164, 193, 0.24);
@@ -1073,11 +1092,12 @@ button:disabled {
   font-size: 11px;
   font-weight: 600;
   color: var(--ink-muted);
+  white-space: nowrap;
 }
 
 .scope-hint-text {
   margin: 0;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.38;
   color: var(--ink-secondary);
   display: -webkit-box;
@@ -1115,7 +1135,7 @@ button:disabled {
   border-radius: 8px;
   background: var(--bg-elevated);
   color: var(--ink-secondary);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   text-align: center;
   transition: background-color 160ms ease-out, color 160ms ease-out;
@@ -1301,44 +1321,137 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 8px;
 }
 
 .target-header-inline {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex: 1;
   min-width: 0;
 }
 
 .target-name-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 7px 11px;
+  gap: 4px;
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 34px;
+  padding: 6px 9px;
   border-radius: 9px;
   background: var(--bg-elevated);
   color: var(--ink-primary);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
-  max-width: 226px;
+  transition: background-color 150ms ease-out;
+}
+
+.target-name-btn > span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  transition: background-color 150ms ease-out;
+}
+
+.target-name-btn > svg {
+  flex-shrink: 0;
 }
 
 .target-name-btn:hover {
   background: var(--bg-control);
 }
 
+.clue-pill-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--accent-amber-bright);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out;
+}
+
+.clue-pill-btn:hover {
+  background: rgba(245, 158, 11, 0.25);
+}
+
+.clue-pill-btn.is-hidden {
+  display: none;
+}
+
+/* Live Location Funnel Bar inside Seek Deck */
+.live-clue-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 5px 4px 9px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+}
+
+.live-clue-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 0;
+  text-align: left;
+}
+
+.live-clue-tag {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.live-clue-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live-clue-action {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: rgba(245, 158, 11, 0.18);
+  color: var(--accent-amber-bright);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out;
+}
+
+.live-clue-action:hover {
+  background: rgba(245, 158, 11, 0.28);
+}
+
 /* 6-Slot Thermal Ammo Pips */
 .ammo-pips {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   flex-shrink: 0;
 }
 
@@ -1347,7 +1460,7 @@ button:disabled {
 }
 
 .ammo-pip {
-  width: 15px;
+  width: 12px;
   height: 5px;
   border-radius: 3px;
   background: rgba(245, 158, 11, 0.34);
@@ -1362,13 +1475,14 @@ button:disabled {
   transform: scaleY(1.2);
 }
 
-/* Telemetry Sub-Row (Coordinates + Warmer/Colder Delta) */
+/* Telemetry Sub-Row (Coordinates + Distance/Bearing/Delta, zero overflow on 360-390px) */
 .telemetry-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  margin-bottom: 8px;
 }
 
 .coord-readout {
@@ -1381,11 +1495,14 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  max-width: 100%;
   padding: 2px 8px;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .delta-badge.is-hidden {
@@ -1587,11 +1704,16 @@ button:disabled {
 }
 
 .sheet-header {
+  position: sticky;
+  top: -12px;
+  z-index: 4;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  padding: 6px 0 12px;
+  margin-bottom: 8px;
+  background: var(--bg-panel-solid);
 }
 
 .sheet-title {
@@ -1736,22 +1858,108 @@ button:disabled {
 
 .toggle-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
 }
 
 .toggle-btn {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 44px;
-  padding: 10px 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-height: 48px;
+  padding: 8px 10px;
   border-radius: var(--radius-control);
   background: var(--bg-elevated);
   color: var(--ink-secondary);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.tag-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag-chip {
+  min-height: 34px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background-color 140ms ease-out, color 140ms ease-out;
+}
+
+.tag-chip:hover {
+  background: var(--bg-control);
+  color: var(--ink-primary);
+}
+
+.tag-chip.is-active {
+  background: rgba(245, 158, 11, 0.2);
+  color: var(--accent-amber-bright);
+  outline: 1.5px solid var(--accent-amber);
+}
+
+/* Clue Cards inside Sheet 6 */
+.clue-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.clue-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+}
+
+.clue-card.is-locked {
+  opacity: 0.62;
+}
+
+.clue-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.clue-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.clue-card-badge {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.clue-card.is-locked .clue-card-badge {
+  background: var(--bg-control);
+  color: var(--ink-muted);
+}
+
+.clue-card-body {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.btn-secondary.is-hidden {
+  display: none;
 }
 
 .toggle-btn[aria-pressed="true"] {
@@ -2014,19 +2222,51 @@ button:disabled {
   color: var(--ink-secondary);
 }
 
-/* Map Custom Markers */
+/* Map Custom Markers (Dot + Floating Distance & Direction Callout Pill) */
+.radar-pin-wrap {
+  position: relative;
+  width: 28px;
+  height: 28px;
+}
+
 .radar-marker {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   font-size: 12px;
   font-weight: 800;
   color: #071018;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.72);
   border: 2.5px solid #f1f6fc;
+}
+
+.radar-pin-callout {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 5px);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: rgba(8, 15, 24, 0.94);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.68), var(--specular-top);
+  color: #f1f6fc;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.dir-arrow-svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  display: inline-block;
 }
 
 .target-reveal-marker {
@@ -2130,6 +2370,18 @@ button:disabled {
     right: 22px;
   }
 
+  .target-name-btn {
+    font-size: 13px;
+  }
+
+  .ammo-pips {
+    gap: 4px;
+  }
+
+  .ammo-pip {
+    width: 16px;
+  }
+
   .bottom-deck {
     bottom: 20px;
     padding: 15px 18px 16px;
@@ -2221,6 +2473,7 @@ button:disabled {
             </svg>
           </span>
         </div>
+        <span class="scope-camo-pill is-hidden" id="scope-camo-pill">已转90°</span>
       </div>
       <div class="scope-footer">
         <div class="scope-meta-row">
@@ -2268,11 +2521,10 @@ button:disabled {
       </button>
     </div>
 
-    <!-- Living Center Orbital Aiming Reticle & Shockwave Pulse (High-Contrast Dual-Stroke Halo) -->
+    <!-- Living Center Orbital Aiming Reticle & Shockwave Pulse -->
     <div class="aim-overlay" aria-hidden="true">
       <div class="radar-pulse-ring" id="radar-pulse-ring"></div>
       <svg class="aim-svg" viewBox="0 0 72 72" fill="none">
-        <!-- Dark contrast halo behind all strokes for bright desert/snow legibility -->
         <g class="aim-brackets" stroke="rgba(6, 12, 20, 0.78)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14 23V14H23"></path>
           <path d="M49 14H58V23"></path>
@@ -2300,9 +2552,10 @@ button:disabled {
       </svg>
     </div>
 
-    <!-- Bottom Thumb Command Deck (Toast anchored relative to deck top: zero overlap at any deck height) -->
+    <!-- Bottom Thumb Command Deck -->
     <section class="bottom-deck" aria-label="操作面板">
       <div class="status-toast is-hidden" id="status-toast" role="status" aria-live="polite"></div>
+
       <div class="deck-status-row">
         <div class="target-header-inline">
           <button type="button" class="target-name-btn" id="btn-open-wonders" title="切换关卡或查看目标">
@@ -2310,6 +2563,14 @@ button:disabled {
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
+          </button>
+          <button type="button" class="clue-pill-btn tabular" id="btn-open-clues" title="查看或解锁位置提示词">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18h6"></path>
+              <path d="M10 22h4"></path>
+              <path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2Z"></path>
+            </svg>
+            <span id="clue-btn-label">范围提示 0/4</span>
           </button>
         </div>
         <div class="ammo-pips" id="ammo-pips" aria-label="雷达针剩余与热力状态"></div>
@@ -2322,6 +2583,15 @@ button:disabled {
 
       <!-- Seek Mode Deck Body -->
       <div id="seek-deck-body">
+        <!-- Live Hierarchical Location Funnel Bar (Left click opens Clue Sheet; Right pill narrows 1 step immediately!) -->
+        <div class="live-clue-bar" id="live-clue-bar">
+          <button type="button" class="live-clue-main" id="btn-live-clue-detail">
+            <span class="live-clue-tag" id="live-clue-tag">特征暗号</span>
+            <span class="live-clue-text" id="live-clue-text">观察地表纹理与建筑形态锁定位点</span>
+          </button>
+          <button type="button" class="live-clue-action" id="btn-quick-narrow">缩小范围</button>
+        </div>
+
         <div class="ping-strip is-empty" id="ping-strip" aria-label="雷达探测记录"></div>
 
         <div class="slice-bar is-hidden" id="slice-bar">
@@ -2380,12 +2650,12 @@ button:disabled {
       </div>
     </section>
 
-    <!-- Sheet 1: Hide Camouflage & Share Setup -->
+    <!-- Sheet 1: Hide Camouflage & Location Prompt Setup -->
     <div class="sheet-backdrop is-hidden" id="sheet-hide-setup" role="dialog" aria-modal="true" aria-labelledby="hide-sheet-title">
       <div class="sheet-panel">
         <div class="sheet-handle" aria-hidden="true"></div>
         <div class="sheet-header">
-          <h2 class="sheet-title" id="hide-sheet-title">布置藏身伪装与暗号</h2>
+          <h2 class="sheet-title" id="hide-sheet-title">布置藏身伪装与位置提示</h2>
           <button type="button" class="icon-close-btn" data-close-sheet="sheet-hide-setup" aria-label="关闭面板">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -2401,9 +2671,14 @@ button:disabled {
         <div class="preview-row">
           <canvas id="hide-preview-canvas" class="hide-preview-canvas" width="256" height="256"></canvas>
           <div class="preview-meta">
-            <p class="preview-note">左侧是抓捕者初始能看到的局部无字卫星视野，真实经纬度已自动隐藏。</p>
+            <p class="preview-note" id="auto-geo-preview">系统将自动为找方生成渐进大洲与邻近省市提示词，既不直接剧透坐标，又让朋友有迹可循。</p>
             <span class="scope-pill tabular" id="hide-preview-coord">Z16 局部侦察窗</span>
           </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">快捷位置特征提示词（点选一项帮朋友缩小联想范围）</span>
+          <div class="tag-chip-grid" id="feature-tag-grid"></div>
         </div>
 
         <div class="field-group">
@@ -2411,7 +2686,7 @@ button:disabled {
             <label class="field-label" for="input-hide-hint">留一句暗号提示（选填）</label>
             <span class="char-counter tabular" id="hint-char-counter">0 / 24</span>
           </div>
-          <input type="text" id="input-hide-hint" class="text-input" maxlength="24" placeholder="例如：沙漠边上的神秘圆形屋顶" />
+          <input type="text" id="input-hide-hint" class="text-input" maxlength="24" placeholder="例如：江边像帆船一样的蓝色屋顶" />
         </div>
 
         <div class="field-group">
@@ -2429,10 +2704,14 @@ button:disabled {
         </div>
 
         <div class="field-group">
-          <span class="field-label">反侦察视觉干扰</span>
+          <span class="field-label">提示辅助与反侦察设置</span>
           <div class="toggle-grid">
+            <button type="button" class="toggle-btn" id="toggle-geohint" aria-pressed="true">
+              <span>邻近省市提示</span>
+              <span id="geohint-label">开</span>
+            </button>
             <button type="button" class="toggle-btn" id="toggle-rotate" aria-pressed="false">
-              <span>方向打乱</span>
+              <span>线索图旋转</span>
               <span class="tabular" id="rotate-label">0°</span>
             </button>
             <button type="button" class="toggle-btn" id="toggle-mono" aria-pressed="false">
@@ -2563,28 +2842,51 @@ button:disabled {
           <li class="guide-step">
             <span class="guide-num tabular">1</span>
             <div>
-              <p class="guide-step-title">点击左上角侦察镜观察地貌</p>
-              <p class="guide-step-desc">全球卫星图已隐藏一切地名与道路文字。轻点左上角侦察镜可放大细节、查看动态比例尺，并随探针逐步解锁街区与山川视野。</p>
+              <p class="guide-step-title">看侦察镜 + 点「位置提示」拿线索</p>
+              <p class="guide-step-desc">轻点左上角侦察镜可放大细节与比例尺；找不到头绪时点击底部「位置提示」，可免费逐级获取大洲气候带、具体省市邻近词与大致搜寻圈。</p>
             </div>
           </li>
           <li class="guide-step">
             <span class="guide-num tabular">2</span>
             <div>
-              <p class="guide-step-title">中央准星瞄准 · 冷热雷达与迷雾切割</p>
-              <p class="guide-step-desc">自由拖拽缩放地球不会误触。用 6 发雷达针测距追热（160 km 内开启测距环），配合 2 次南北/东西迷雾切割步步封锁半个地球。</p>
+              <p class="guide-step-title">雷达针自带距离与方向箭头</p>
+              <p class="guide-step-desc">每投下一枚雷达针，地图钉上方会直接标出距目标真实公里数与方位箭头（300 km 内自动绘出精确测距环），配合迷雾切割迅速锁定目标。</p>
             </div>
           </li>
           <li class="guide-step">
             <span class="guide-num tabular">3</span>
             <div>
               <p class="guide-step-title">切至「我来躲藏」与好友对战</p>
-              <p class="guide-step-desc">躲到地球任何奇特屋顶或岛屿，设置方向旋转或黑白伪装，直接把手机递给身旁朋友抓，或一键分享加密暗号口令发到微信群。</p>
+              <p class="guide-step-desc">躲到地球任何屋顶或岛屿，点选位置特征词并写下暗号，既可同手机递给朋友抓，也能一键复制加密口令发到微信群。</p>
             </div>
           </li>
         </ol>
 
         <div class="sheet-btn-stack">
           <button type="button" class="btn-primary" data-close-sheet="sheet-help">知道了，立即开始</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sheet 6: Progressive Location Prompt Clues Drawer -->
+    <div class="sheet-backdrop is-hidden" id="sheet-clues" role="dialog" aria-modal="true" aria-labelledby="clues-sheet-title">
+      <div class="sheet-panel">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title" id="clues-sheet-title">范围逐级缩小提示</h2>
+          <button type="button" class="icon-close-btn" data-close-sheet="sheet-clues" aria-label="关闭面板">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="clue-cards-list" id="clue-cards-list"></div>
+
+        <div class="sheet-btn-stack">
+          <button type="button" class="btn-primary" id="btn-unlock-next-clue">免费缩小一级范围</button>
+          <button type="button" class="btn-secondary is-hidden" id="btn-fly-search-zone">镜头飞往大致搜寻圈</button>
         </div>
       </div>
     </div>
@@ -3106,156 +3408,180 @@ const SATELLITE_WONDERS = [
   {
     id: 'forbidden-city',
     title: '北京 · 故宫紫禁城',
-    region: '中国 · 华北平原',
+    region: '亚洲 › 中国 › 北京市',
+    hierarchy: ['亚洲', '中国', '北京市', '北京市中心城区'],
     difficulty: '入门',
     lat: 39.9163,
     lng: 116.3972,
     clueZoom: 16,
     captureKm: 25,
     bullseyeKm: 2.5,
+    featureTag: '名胜古迹',
     hint: '方正护城河环绕的中轴对称金色宫殿群',
     story: '世界现存规模最大的木质结构古建筑群，宽达52米的筒子河在卫星俯视图中勾勒出极规整的矩形城池轮廓。',
   },
   {
     id: 'tekes-bagua',
     title: '新疆 · 特克斯八卦城',
-    region: '中国 · 伊犁河谷',
+    region: '亚洲 › 中国 › 新疆',
+    hierarchy: ['亚洲', '中国', '新疆维吾尔自治区', '伊犁州特克斯县'],
     difficulty: '进阶',
     lat: tekes.lat,
     lng: tekes.lng,
     clueZoom: 15,
     captureKm: 35,
     bullseyeKm: 4,
+    featureTag: '几何奇观',
     hint: '八条主干道从中心坛呈蛛网放射至四环',
     story: '世界上唯一建筑正规完好的八卦布局城市，64条街路路相通，从高空卫星俯瞰宛如一枚巨大的太极罗盘。',
   },
   {
     id: 'giza-pyramids',
     title: '埃及 · 吉萨金字塔群',
-    region: '北非 · 尼罗河西岸',
+    region: '非洲 › 埃及 › 吉萨省',
+    hierarchy: ['非洲', '埃及', '吉萨省', '开罗西南吉萨高原'],
     difficulty: '入门',
     lat: 29.9792,
     lng: 31.1342,
     clueZoom: 16,
     captureKm: 35,
     bullseyeKm: 3,
+    featureTag: '名胜古迹',
     hint: '黄沙与密集灰白城区交界处的巨型四棱锥斜影',
     story: '胡夫、哈夫拉与孟卡拉三座金字塔呈对角线排列，紧贴开罗大都市边缘，在阳光斜射下呈现鲜明的明暗三角分界。',
   },
   {
     id: 'dunhuang-solar',
     title: '甘肃 · 敦煌熔盐塔式光热电站',
-    region: '中国 · 河西走廊戈壁',
+    region: '亚洲 › 中国 › 甘肃省',
+    hierarchy: ['亚洲', '中国', '甘肃省', '酒泉敦煌市'],
     difficulty: '挑战',
     lat: dunhuangSolar.lat,
     lng: dunhuangSolar.lng,
     clueZoom: 14,
     captureKm: 45,
     bullseyeKm: 5,
+    featureTag: '沙漠戈壁',
     hint: '苍茫戈壁滩上由上万面镜子拼出的超级同心圆',
     story: '超过1.2万面定日镜围绕260米高的吸热塔排布成直径约1.5公里的银色圆盘，在太空俯瞰如沙漠中的赛博太阳。',
   },
   {
     id: 'palm-jumeirah',
     title: '阿联酋 · 迪拜朱美拉棕榈岛',
-    region: '中东 · 波斯湾沿岸',
+    region: '亚洲 › 阿联酋 › 迪拜',
+    hierarchy: ['亚洲', '阿联酋', '迪拜酋长国', '迪拜波斯湾海岸'],
     difficulty: '入门',
     lat: 25.1124,
     lng: 55.1390,
     clueZoom: 14,
     captureKm: 35,
     bullseyeKm: 4,
+    featureTag: '沿海海岛',
     hint: '碧蓝海面上伸展出的十七片对称枝叶与新月防波堤',
     story: '完全由沙石填海筑成的人工群岛，外围11公里长的弧形防波堤将海浪隔绝在外，是宇航员肉眼可见的人造地标。',
   },
   {
     id: 'tianluokeng-tulou',
     title: '福建 · 南靖田螺坑土楼群',
-    region: '中国 · 闽西南山谷',
+    region: '亚洲 › 中国 › 福建省',
+    hierarchy: ['亚洲', '中国', '福建省', '漳州市南靖县'],
     difficulty: '挑战',
     lat: tulou.lat,
     lng: tulou.lng,
     clueZoom: 18,
     captureKm: 40,
     bullseyeKm: 4,
+    featureTag: '山林梯田',
     hint: '翠绿梯田山坳里“四圆拱一方”的环形瓦顶',
     story: '俗称“四菜一汤”，由一座方楼步云楼居中、三座圆楼与一座椭圆楼环绕，在山林卫星图中如同降落的飞碟编队。',
   },
   {
     id: 'palmanova',
     title: '意大利 · 帕尔马诺瓦星形城',
-    region: '南欧 · 威尼斯平原东北',
+    region: '欧洲 › 意大利 › 乌迪内省',
+    hierarchy: ['欧洲', '意大利', '弗留利-威尼斯朱利亚大区', '乌迪内省帕尔马诺瓦'],
     difficulty: '挑战',
     lat: 45.9054,
     lng: 13.3099,
     clueZoom: 15,
     captureKm: 45,
     bullseyeKm: 4,
+    featureTag: '几何奇观',
     hint: '农田正中央长着九只尖角的雪花几何堡垒',
     story: '1593年威尼斯共和国建造的理想军事要塞，拥有完美的正九边形星芒棱堡与正六边形中心广场。',
   },
   {
     id: 'tucson-boneyard',
     title: '美国 · 图森飞机坟场',
-    region: '北美 · 亚利桑那荒漠',
+    region: '北美洲 › 美国 › 亚利桑那州',
+    hierarchy: ['北美洲', '美国', '亚利桑那州', '图森市东南郊'],
     difficulty: '进阶',
     lat: 32.1523,
     lng: -110.8355,
     clueZoom: 16,
     captureKm: 45,
     bullseyeKm: 4,
+    featureTag: '机场港口',
     hint: '红褐色旱地里密密麻麻列队的数百架白色机翼',
     story: '戴维斯-蒙森空军基地利用沙漠干燥坚硬的碱性土壤露天封存了四千余架退役飞机，构成壮观的几何金属阵列。',
   },
   {
     id: 'daisen-kofun',
     title: '日本 · 大阪仁德天皇陵',
-    region: '东亚 · 大阪湾平原',
+    region: '亚洲 › 日本 › 大阪府',
+    hierarchy: ['亚洲', '日本', '大阪府', '堺市城区'],
     difficulty: '进阶',
     lat: 34.5637,
     lng: 135.4876,
     clueZoom: 15,
     captureKm: 35,
     bullseyeKm: 3.5,
+    featureTag: '名胜古迹',
     hint: '密集街区正中央被三重水渠包裹的巨型绿树钥匙孔',
     story: '全长486米的前方后圆坟，平面恰似一把古老的锁孔，唯有从高空卫星俯视才能看清其完整对称轮廓。',
   },
   {
     id: 'sanya-phoenix',
     title: '海南 · 三亚凤凰岛',
-    region: '中国 · 南海海湾',
+    region: '亚洲 › 中国 › 海南省',
+    hierarchy: ['亚洲', '中国', '海南省', '三亚市三亚湾'],
     difficulty: '进阶',
     lat: 18.2405,
     lng: 109.4940,
     clueZoom: 16,
     captureKm: 35,
     bullseyeKm: 3.5,
+    featureTag: '沿海海岛',
     hint: '热带海湾里由跨海大桥牵引的修长梭形人工岛',
     story: '坐落于三亚湾阳光海岸礁盘之上的人工岛屿，岛上五座流线型帆船状建筑在海面上投下独特的锯齿阴影。',
   },
   {
     id: 'bourtange',
     title: '荷兰 · 布尔坦赫五角水城',
-    region: '西欧 · 荷兰与德国边境',
+    region: '欧洲 › 荷兰 › 格罗宁根省',
+    hierarchy: ['欧洲', '荷兰', '格罗宁根省', '布尔坦赫（德荷边境）'],
     difficulty: '硬核',
     lat: 53.0066,
     lng: 7.1920,
     clueZoom: 16,
     captureKm: 50,
     bullseyeKm: 4,
+    featureTag: '几何奇观',
     hint: '翠绿草甸与双层护城河层层嵌套的五角星村落',
     story: '建于1593年的沼泽星形防御工事，层层叠叠的五角水系与绿植土堤交错，宛如大地上的翡翠勋章。',
   },
   {
     id: 'sahara-eye',
     title: '毛里塔尼亚 · 撒哈拉之眼',
-    region: '西非 · 撒哈拉沙漠腹地',
+    region: '非洲 › 毛里塔尼亚 › 阿德拉尔省',
+    hierarchy: ['非洲', '毛里塔尼亚', '阿德拉尔省', '瓦丹古城东北沙漠'],
     difficulty: '进阶',
     lat: 21.1240,
     lng: -11.4016,
     clueZoom: 11,
     captureKm: 90,
     bullseyeKm: 18,
+    featureTag: '几何奇观',
     hint: '金色荒漠深处直径近五十公里的蓝色同心圆环岩层',
     story: '又称理查特结构，由穹隆岩层经数亿年风蚀剥露出的巨大同心圆靶心，早期太空舱宇航员常拿它作为轨道地标。',
   },
@@ -3296,6 +3622,11 @@ function bearingToLabel(deg) {
   return dirs[Math.round(deg / 45) % 8];
 }
 
+function bearingToArrow(deg) {
+  const arrows = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'];
+  return arrows[Math.round(deg / 45) % 8];
+}
+
 function classifyThermal(distKm, captureKm, bullseyeKm) {
   if (distKm <= bullseyeKm) {
     return { key: 'hit', label: '正中靶心', band: 'bullseye', color: '#10b981' };
@@ -3303,10 +3634,10 @@ function classifyThermal(distKm, captureKm, bullseyeKm) {
   if (distKm <= captureKm) {
     return { key: 'hit', label: '成功收网', band: 'captured', color: '#10b981' };
   }
-  if (distKm <= 120) {
+  if (distKm <= 260) {
     return { key: 'hot', label: '滚烫逼近', band: 'hot', color: '#f43f5e' };
   }
-  if (distKm <= 950) {
+  if (distKm <= 1100) {
     return { key: 'warm', label: '地貌温热', band: 'warm', color: '#fb923c' };
   }
   if (distKm <= 3800) {
@@ -3316,9 +3647,12 @@ function classifyThermal(distKm, captureKm, bullseyeKm) {
 }
 
 function formatDistance(distKm) {
-  if (distKm < 1) return `${Math.max(10, Math.round(distKm * 1000))} m`;
-  if (distKm < 20) return `${distKm.toFixed(1)} km`;
-  return `${Math.round(distKm).toLocaleString('zh-CN')} km`;
+  const d = Math.max(0, Number(distKm) || 0);
+  const meters = Math.round(d * 1000);
+  if (meters < 1000) return `${meters} m`;
+  const tenths = Math.round(d * 10) / 10;
+  if (tenths < 20) return `${tenths.toFixed(1)} km`;
+  return `${Math.round(d).toLocaleString('zh-CN')} km`;
 }
 
 function bytesToBase64Url(bytes) {
@@ -3350,6 +3684,8 @@ function encodeChallenge(payload) {
     r: Number(payload.captureKm) || 25,
     d: Number(payload.rotateDeg) || 0,
     m: payload.monochrome ? 1 : 0,
+    g: payload.allowGeoHints === false ? 0 : 1,
+    t: String(payload.featureTag || '').trim().slice(0, 8),
     h: String(payload.hint || '').trim().slice(0, 24),
     n: String(payload.author || '').trim().slice(0, 12),
   };
@@ -3407,6 +3743,8 @@ function decodeChallengeInput(rawText) {
       bullseyeKm: Math.max(0.8, +(captureKm * 0.14).toFixed(1)),
       rotateDeg: [0, 90, 180, 270].includes(Number(obj.d)) ? Number(obj.d) : 0,
       monochrome: Boolean(obj.m),
+      allowGeoHints: obj.g !== 0,
+      featureTag: String(obj.t || '').trim().slice(0, 8),
       hint: obj.h || '仔细观察屋顶、河道或地貌纹理',
       author: obj.n || '神秘躲藏者',
       rawCode: match[0],
@@ -3417,32 +3755,449 @@ function decodeChallengeInput(rawText) {
 }
 
 
+// === geo-hints.js ===
+/**
+ * Offline Zero-API Hierarchical Geographic Narrowing Engine (js/geo-hints.js)
+ * Narrows location hints from broad to specific:
+ *   Step 1: 大洲 (e.g. 亚洲)
+ *   Step 2: 国家 (e.g. 亚洲 › 中国)
+ *   Step 3: 省 / 州 / 一级行政区 (e.g. 亚洲 › 中国 › 山东省)
+ *   Step 4: 城市 + 地图偏心虚线搜寻圈 (e.g. 亚洲 › 中国 › 山东省 › 青岛市附近)
+ *
+ * Includes all 34 provincial divisions & ~340 prefecture-level cities in China
+ * plus ~160 world countries, states/provinces, and major cities — 100% offline & zero API keys.
+ */
+// Compact hierarchical dataset: "Continent|Country|Province:City,lat,lng;City,lat,lng..."
+const RAW_HIERARCHY_GROUPS = [
+  // ==================== 中国 34 个省级行政区全覆盖 ====================
+  '亚洲|中国|北京市:北京市,39.90,116.41',
+  '亚洲|中国|天津市:天津市,39.08,117.20',
+  '亚洲|中国|上海市:上海市,31.23,121.47',
+  '亚洲|中国|重庆市:重庆市,29.56,106.55;万州区,30.81,108.41;黔江区,29.53,108.77',
+  '亚洲|中国|香港特别行政区:香港,22.32,114.17',
+  '亚洲|中国|澳门特别行政区:澳门,22.20,113.54',
+
+  '亚洲|中国|山东省:济南市,36.65,117.12;青岛市,36.07,120.38;淄博市,36.81,118.05;枣庄市,34.81,117.32;东营市,37.43,118.67;烟台市,37.46,121.45;潍坊市,36.71,119.16;济宁市,35.41,116.59;泰安市,36.20,117.09;威海市,37.51,122.12;日照市,35.42,119.53;临沂市,35.10,118.36;德州市,37.44,116.36;聊城市,36.46,115.99;滨州市,37.38,117.97;菏泽市,35.23,115.48',
+  '亚洲|中国|河北省:石家庄市,38.04,114.51;唐山市,39.63,118.18;秦皇岛市,39.94,119.60;邯郸市,36.62,114.54;邢台市,37.07,114.50;保定市,38.87,115.46;张家口市,40.77,114.89;承德市,40.95,117.96;沧州市,38.30,116.84;廊坊市,39.54,116.68;衡水市,37.74,115.67',
+  '亚洲|中国|山西省:太原市,37.87,112.55;大同市,40.08,113.30;阳泉市,37.86,113.58;长治市,36.20,113.12;晋城市,35.49,112.85;朔州市,39.33,112.43;晋中市,37.69,112.75;运城市,35.03,111.01;忻州市,38.42,112.73;临汾市,36.09,111.52;吕梁市,37.52,111.14',
+  '亚洲|中国|内蒙古自治区:呼和浩特市,40.84,111.75;包头市,40.66,109.84;乌海市,39.66,106.79;赤峰市,42.26,118.89;通辽市,43.65,122.24;鄂尔多斯市,39.61,109.78;呼伦贝尔市,49.22,119.77;巴彦淖尔市,40.74,107.39;乌兰察布市,41.00,113.13;兴安盟,46.08,122.04;锡林郭勒盟,43.93,116.05;阿拉善盟,38.85,105.73',
+
+  '亚洲|中国|辽宁省:沈阳市,41.81,123.43;大连市,38.91,121.61;鞍山市,41.11,122.99;抚顺市,41.88,123.96;本溪市,41.30,123.77;丹东市,40.13,124.39;锦州市,41.10,121.13;营口市,40.67,122.24;阜新市,42.02,121.67;辽阳市,41.27,123.24;盘锦市,41.12,122.07;铁岭市,42.29,123.84;朝阳市,41.57,120.45;葫芦岛市,40.71,120.84',
+  '亚洲|中国|吉林省:长春市,43.82,125.32;吉林市,43.84,126.55;四平市,43.17,124.35;辽源市,42.89,125.14;通化市,41.73,125.94;白山市,41.94,126.42;松原市,45.14,124.82;白城市,45.62,122.84;延边州,42.89,129.51',
+  '亚洲|中国|黑龙江省:哈尔滨市,45.80,126.53;齐齐哈尔市,47.35,123.92;鸡西市,45.30,130.97;鹤岗市,47.35,130.30;双鸭山市,46.65,131.16;大庆市,46.59,125.10;伊春市,47.73,128.84;佳木斯市,46.80,130.32;七台河市,45.77,131.00;牡丹江市,44.55,129.63;黑河市,50.24,127.53;绥化市,46.65,126.97;大兴安岭地区,50.41,124.12',
+
+  '亚洲|中国|江苏省:南京市,32.06,118.80;无锡市,31.49,120.31;徐州市,34.20,117.29;常州市,31.81,119.97;苏州市,31.30,120.59;南通市,31.98,120.89;连云港市,34.60,119.22;淮安市,33.61,119.02;盐城市,33.35,120.16;扬州市,32.39,119.41;镇江市,32.19,119.43;泰州市,32.46,119.92;宿迁市,33.96,118.28',
+  '亚洲|中国|浙江省:杭州市,30.27,120.16;宁波市,29.87,121.54;温州市,27.99,120.70;嘉兴市,30.75,120.76;湖州市,30.89,120.09;绍兴市,30.00,120.59;金华市,29.08,119.65;衢州市,28.97,118.86;舟山市,29.99,122.21;台州市,28.66,121.42;丽水市,28.47,119.92',
+  '亚洲|中国|安徽省:合肥市,31.82,117.23;芜湖市,31.35,118.43;蚌埠市,32.92,117.39;淮南市,32.63,116.98;马鞍山市,31.67,118.51;淮北市,33.96,116.80;铜陵市,30.94,117.81;安庆市,30.54,117.06;黄山市,29.71,118.34;滁州市,32.30,118.32;阜阳市,32.89,115.81;宿州市,33.65,116.96;六安市,31.73,116.52;亳州市,33.84,115.78;池州市,30.66,117.49;宣城市,30.94,118.76',
+  '亚洲|中国|福建省:福州市,26.07,119.30;厦门市,24.48,118.09;莆田市,25.45,119.01;三明市,26.26,117.64;泉州市,24.87,118.68;漳州市,24.51,117.65;南靖县,24.59,117.06;南平市,26.64,118.18;龙岩市,25.08,117.02;宁德市,26.67,119.55',
+  '亚洲|中国|江西省:南昌市,28.68,115.86;景德镇市,29.27,117.18;萍乡市,27.62,113.85;九江市,29.71,116.00;新余市,27.82,114.92;鹰潭市,28.26,117.07;赣州市,25.83,114.94;吉安市,27.11,114.99;宜春市,27.80,114.42;抚州市,27.95,116.36;上饶市,28.45,117.94',
+  '亚洲|中国|台湾省:台北市,25.03,121.57;台中市,24.15,120.67;台南市,22.99,120.21;高雄市,22.63,120.30;花莲县,23.99,121.60;台东县,22.76,121.14;新竹市,24.81,120.97',
+
+  '亚洲|中国|河南省:郑州市,34.75,113.63;开封市,34.80,114.31;洛阳市,34.62,112.45;平顶山市,33.77,113.19;安阳市,36.10,114.39;鹤壁市,35.75,114.30;新乡市,35.30,113.93;焦作市,35.22,113.24;濮阳市,35.76,115.03;许昌市,34.04,113.85;漯河市,33.58,114.02;三门峡市,34.77,111.20;南阳市,32.99,112.53;商丘市,34.41,115.66;信阳市,32.15,114.09;周口市,33.63,114.70;驻马店市,33.01,114.02',
+  '亚洲|中国|湖北省:武汉市,30.59,114.31;黄石市,30.20,115.04;十堰市,32.63,110.80;宜昌市,30.69,111.29;襄阳市,32.01,112.12;鄂州市,30.39,114.89;荆门市,31.04,112.20;孝感市,30.92,113.92;荆州市,30.34,112.24;黄冈市,30.45,114.87;咸宁市,29.84,114.32;随州市,31.69,113.38;恩施州,30.27,109.49',
+  '亚洲|中国|湖南省:长沙市,28.23,112.94;株洲市,27.83,113.13;湘潭市,27.83,112.94;衡阳市,26.89,112.57;邵阳市,27.24,111.47;岳阳市,29.36,113.13;常德市,29.03,111.70;张家界市,29.12,110.48;益阳市,28.55,112.36;郴州市,25.77,113.01;永州市,26.42,111.61;怀化市,27.55,110.00;娄底市,27.70,112.00;湘西州,28.31,109.74',
+
+  '亚洲|中国|广东省:广州市,23.13,113.26;韶关市,24.81,113.60;深圳市,22.54,114.06;珠海市,22.27,113.58;汕头市,23.35,116.68;佛山市,23.02,113.12;江门市,22.58,113.08;湛江市,21.27,110.36;茂名市,21.66,110.93;肇庆市,23.05,112.47;惠州市,23.11,114.42;梅州市,24.29,116.12;汕尾市,22.79,115.38;河源市,23.74,114.70;阳江市,21.86,111.98;清远市,23.68,113.06;东莞市,23.02,113.75;中山市,22.52,113.39;潮州市,23.66,116.62;揭阳市,23.55,116.37;云浮市,22.92,112.04',
+  '亚洲|中国|广西壮族自治区:南宁市,22.82,108.37;柳州市,24.33,109.42;桂林市,25.27,110.30;梧州市,23.48,111.28;北海市,21.48,109.12;防城港市,21.69,108.35;钦州市,21.98,108.65;贵港市,23.11,109.60;玉林市,22.64,110.18;百色市,23.90,106.62;贺州市,24.40,111.57;河池市,24.69,108.09;来宾市,23.75,109.22;崇左市,22.38,107.36',
+  '亚洲|中国|海南省:海口市,20.04,110.20;三亚市,18.25,109.51;儋州市,19.52,109.58;琼海市,19.26,110.47;东方市,19.10,108.65;三沙市,16.83,112.33',
+
+  '亚洲|中国|四川省:成都市,30.57,104.07;自贡市,29.34,104.77;攀枝花市,26.58,101.72;泸州市,28.87,105.44;德阳市,31.13,104.40;绵阳市,31.47,104.68;广元市,32.44,105.84;遂宁市,30.53,105.59;内江市,29.58,105.06;乐山市,29.55,103.77;南充市,30.84,106.11;眉山市,30.08,103.85;宜宾市,28.75,104.64;广安市,30.46,106.63;达州市,31.21,107.47;雅安市,29.98,103.01;巴中市,31.87,106.74;资阳市,30.13,104.63;康定市,30.05,101.96;马尔康市,31.90,102.22;西昌市,27.89,102.26',
+  '亚洲|中国|贵州省:贵阳市,26.65,106.63;六盘水市,26.59,104.83;遵义市,27.73,106.93;安顺市,26.25,105.95;毕节市,27.30,105.29;铜仁市,27.72,109.19;兴义市,25.09,104.90;凯里市,26.57,107.98;都匀市,26.26,107.52',
+  '亚洲|中国|云南省:昆明市,25.04,102.72;曲靖市,25.49,103.80;玉溪市,24.35,102.55;保山市,25.11,100.16;昭通市,27.34,103.72;丽江市,26.86,100.23;普洱市,22.83,100.97;临沧市,23.88,100.09;楚雄市,25.05,101.53;蒙自市,23.37,103.38;文山市,23.37,104.24;景洪市,22.00,100.80;大理市,25.61,100.27;芒市,24.44,98.59;泸水市,25.85,98.86;香格里拉市,27.82,99.71',
+  '亚洲|中国|西藏自治区:拉萨市,29.65,91.10;日喀则市,29.27,88.88;昌都市,31.14,97.17;林芝市,29.65,94.36;山南市,29.24,91.77;那曲市,31.48,92.05;阿里地区,32.50,80.11',
+
+  '亚洲|中国|陕西省:西安市,34.34,108.94;铜川市,34.90,108.95;宝鸡市,34.36,107.24;咸阳市,34.33,108.71;渭南市,34.50,109.51;延安市,36.59,109.49;汉中市,33.07,107.02;榆林市,38.29,109.73;安康市,32.68,109.03;商洛市,33.87,109.94',
+  '亚洲|中国|甘肃省:兰州市,36.06,103.83;嘉峪关市,39.77,98.29;金昌市,38.52,102.19;白银市,36.54,104.14;天水市,34.58,105.72;武威市,37.93,102.64;张掖市,38.93,100.45;平凉市,35.54,106.67;酒泉市,39.73,98.49;敦煌市,40.14,94.66;庆阳市,35.71,107.64;定西市,35.58,104.63;陇南市,33.40,104.92;临夏州,35.60,103.21;甘南州,34.98,102.91',
+  '亚洲|中国|青海省:西宁市,36.62,101.78;海东市,36.48,102.10;格尔木市,36.40,94.90;德令哈市,37.37,97.37;玉树市,33.00,97.01;共和县,36.28,100.62',
+  '亚洲|中国|宁夏回族自治区:银川市,38.49,106.23;石嘴山市,38.98,106.38;吴忠市,37.99,106.20;固原市,36.02,106.24;中卫市,37.50,105.20',
+  '亚洲|中国|新疆维吾尔自治区:乌鲁木齐市,43.83,87.62;克拉玛依市,45.58,84.89;吐鲁番市,42.95,89.19;哈密市,42.82,93.52;昌吉市,44.01,87.31;博乐市,44.90,82.07;库尔勒市,41.73,86.17;阿克苏市,41.17,80.26;阿图什市,39.72,76.17;喀什市,39.47,75.99;和田市,37.11,79.92;伊宁市,43.92,81.32;特克斯县,43.22,81.84;塔城市,46.75,82.99;阿勒泰市,47.84,88.14',
+
+  // ==================== 全球六大洲国家与州/省/主要城市 ====================
+  '亚洲|日本|东京都:东京,35.68,139.65',
+  '亚洲|日本|大阪府:大阪市,34.69,135.50;堺市,34.57,135.48',
+  '亚洲|日本|北海道:札幌市,43.06,141.35',
+  '亚洲|日本|爱知县:名古屋市,35.18,136.91',
+  '亚洲|日本|福冈县:福冈市,33.59,130.40',
+  '亚洲|日本|冲绳县:那霸市,26.21,127.68',
+  '亚洲|韩国|首尔特别市:首尔,37.57,126.98',
+  '亚洲|韩国|釜山广域市:釜山,35.18,129.08',
+  '亚洲|朝鲜|平壤直辖市:平壤,39.04,125.76',
+  '亚洲|蒙古|乌兰巴托市:乌兰巴托,47.89,106.91',
+  '亚洲|越南|河内市:河内,21.03,105.85',
+  '亚洲|越南|胡志明市:胡志明市,10.82,106.63',
+  '亚洲|泰国|曼谷直辖市:曼谷,13.76,100.50',
+  '亚洲|泰国|清迈府:清迈,18.79,98.99',
+  '亚洲|新加坡|新加坡:新加坡,1.35,103.82',
+  '亚洲|马来西亚|吉隆坡联邦直辖区:吉隆坡,3.14,101.69',
+  '亚洲|印度尼西亚|雅加达特区:雅加达,-6.21,106.85',
+  '亚洲|印度尼西亚|巴厘省:巴厘岛,-8.65,115.22',
+  '亚洲|菲律宾|马尼拉大都会:马尼拉,14.60,120.98',
+  '亚洲|缅甸|仰光省:仰光,16.84,96.17',
+  '亚洲|柬埔寨|暹粒省:暹粒,13.36,103.86',
+  '亚洲|印度|德里国家首都辖区:新德里,28.61,77.21',
+  '亚洲|印度|马哈拉施特拉邦:孟买,19.08,72.88',
+  '亚洲|印度|卡纳塔克邦:班加罗尔,12.97,77.59',
+  '亚洲|印度|西孟加拉邦:加尔各答,22.57,88.36',
+  '亚洲|巴基斯坦|伊斯兰堡首都区:伊斯兰堡,33.68,73.05',
+  '亚洲|巴基斯坦|信德省:卡拉奇,24.86,67.00',
+  '亚洲|孟加拉国|达卡专区:达卡,23.81,90.41',
+  '亚洲|斯里兰卡|西部省:科伦坡,6.93,79.86',
+  '亚洲|尼泊尔|巴格马蒂省:加德满都,27.72,85.32',
+  '亚洲|马尔代夫|马累环礁:马累,4.18,73.51',
+  '亚洲|哈萨克斯坦|阿斯塔纳市:阿斯塔纳,51.17,71.47;阿拉木图,43.24,76.95',
+  '亚洲|乌兹别克斯坦|塔什干州:塔什干,41.30,69.24',
+  '亚洲|阿联酋|迪拜酋长国:迪拜,25.20,55.27',
+  '亚洲|阿联酋|阿布扎比酋长国:阿布扎比,24.45,54.38',
+  '亚洲|沙特阿拉伯|利雅得省:利雅得,24.71,46.68;瓦迪达瓦西尔,20.46,44.79',
+  '亚洲|沙特阿拉伯|麦加省:吉达,21.49,39.19',
+  '亚洲|卡塔尔|多哈大区:多哈,25.29,51.53',
+  '亚洲|伊朗|德黑兰省:德黑兰,35.69,51.39',
+  '亚洲|伊拉克|巴格达省:巴格达,33.31,44.37',
+  '亚洲|以色列|特拉维夫区:特拉维夫,32.09,34.78',
+  '亚洲|土耳其|安卡拉省:安卡拉,39.93,32.86',
+
+  '欧洲|土耳其|伊斯坦布尔省:伊斯坦布尔,41.01,28.98',
+  '欧洲|英国|英格兰大伦敦:伦敦,51.51,-0.13',
+  '欧洲|英国|苏格兰:爱丁堡,55.95,-3.19',
+  '欧洲|爱尔兰|都柏林郡:都柏林,53.35,-6.26',
+  '欧洲|法国|法兰西岛大区:巴黎,48.86,2.35',
+  '欧洲|法国|普罗旺斯大区:马赛,43.30,5.37',
+  '欧洲|荷兰|北荷兰省:阿姆斯特丹,52.37,4.90',
+  '欧洲|荷兰|格罗宁根省:格罗宁根,53.22,6.57;布尔坦赫,53.01,7.19',
+  '欧洲|比利时|布鲁塞尔首都大区:布鲁塞尔,50.85,4.35',
+  '欧洲|德国|柏林州:柏林,52.52,13.41',
+  '欧洲|德国|巴伐利亚州:慕尼黑,48.14,11.58',
+  '欧洲|德国|黑森州:法兰克福,50.11,8.68',
+  '欧洲|瑞士|苏黎世州:苏黎世,47.37,8.54',
+  '欧洲|奥地利|维也纳州:维也纳,48.21,16.37',
+  '欧洲|意大利|拉齐奥大区:罗马,41.90,12.50',
+  '欧洲|意大利|伦巴第大区:米兰,45.46,9.19',
+  '欧洲|意大利|威尼托大区:威尼斯,45.44,12.32',
+  '欧洲|意大利|弗留利-威尼斯朱利亚大区:帕尔马诺瓦,45.91,13.31;乌迪内,46.07,13.23',
+  '欧洲|意大利|坎帕尼亚大区:那不勒斯,40.85,14.27',
+  '欧洲|西班牙|加泰罗尼亚自治区:巴塞罗那,41.39,2.17',
+  '欧洲|西班牙|马德里自治区:马德里,40.42,-3.70',
+  '欧洲|葡萄牙|里斯本大区:里斯本,38.72,-9.14',
+  '欧洲|希腊|阿提卡大区:雅典,37.98,23.73',
+  '欧洲|波兰|马佐夫舍省:华沙,52.23,21.01',
+  '欧洲|捷克|布拉格直辖市:布拉格,50.08,14.44',
+  '欧洲|匈牙利|布达佩斯市:布达佩斯,47.50,19.04',
+  '欧洲|挪威|奥斯陆郡:奥斯陆,59.91,10.75',
+  '欧洲|瑞典|斯德哥尔摩省:斯德哥尔摩,59.33,18.07',
+  '欧洲|芬兰|新地区:赫尔辛基,60.17,24.94',
+  '欧洲|丹麦|首都大区:哥本哈根,55.68,12.57',
+  '欧洲|冰岛|大雷克雅未克区:雷克雅未克,64.15,-21.94',
+  '欧洲|俄罗斯|莫斯科中央联邦管区:莫斯科,55.76,37.62',
+  '欧洲|俄罗斯|西北联邦管区:圣彼得堡,59.93,30.34',
+  '欧洲|乌克兰|基辅州:基辅,50.45,30.52',
+
+  '非洲|埃及|吉萨省:吉萨,29.98,31.13',
+  '非洲|埃及|开罗省:开罗,30.04,31.24',
+  '非洲|摩洛哥|卡萨布兰卡-塞塔特大区:卡萨布兰卡,33.57,-7.59',
+  '非洲|阿尔及利亚|阿尔及尔省:阿尔及尔,36.75,3.06',
+  '非洲|突尼斯|突尼斯省:突尼斯市,36.81,10.18',
+  '非洲|毛里塔尼亚|阿德拉尔省:瓦丹古城,20.93,-11.62;阿塔尔,20.52,-13.05',
+  '非洲|塞内加尔|达喀尔区:达喀尔,14.72,-17.47',
+  '非洲|尼日利亚|拉各斯州:拉各斯,6.52,3.38',
+  '非洲|埃塞俄比亚|亚的斯亚贝巴市:亚的斯亚贝巴,9.03,38.74',
+  '非洲|肯尼亚|内罗毕郡:内罗毕,-1.29,36.82',
+  '非洲|坦桑尼亚|达累斯萨拉姆区:达累斯萨拉姆,-6.79,39.21',
+  '非洲|南非|西开普省:开普敦,-33.92,18.42',
+  '非洲|南非|豪登省:约翰内斯堡,-26.20,28.05',
+  '非洲|马达加斯加|阿纳拉曼加区:塔那那利佛,-18.88,47.51',
+
+  '北美洲|美国|纽约州:纽约市,40.71,-74.01',
+  '北美洲|美国|马萨诸塞州:波士顿,42.36,-71.06',
+  '北美洲|美国|哥伦比亚特区:华盛顿,38.91,-77.04',
+  '北美洲|美国|佛罗里达州:迈阿密,25.76,-80.19;奥兰多,28.54,-81.38',
+  '北美洲|美国|伊利诺伊州:芝加哥,41.88,-87.63',
+  '北美洲|美国|得克萨斯州:休斯敦,29.76,-95.37;达拉斯,32.78,-96.80',
+  '北美洲|美国|科罗拉多州:丹佛,39.74,-104.99',
+  '北美洲|美国|亚利桑那州:图森市,32.22,-110.97;菲尼克斯,33.45,-112.07',
+  '北美洲|美国|内华达州:拉斯维加斯,36.17,-115.14',
+  '北美洲|美国|加利福尼亚州:洛杉矶,34.05,-118.24;旧金山,37.77,-122.42',
+  '北美洲|美国|华盛顿州:西雅图,47.61,-122.33',
+  '北美洲|美国|夏威夷州:檀香山,21.31,-157.86',
+  '北美洲|美国|阿拉斯加州:安克雷奇,61.22,-149.90',
+  '北美洲|加拿大|安大略省:多伦多,43.65,-79.38;渥太华,45.42,-75.70',
+  '北美洲|加拿大|魁北克省:蒙特利尔,45.50,-73.57',
+  '北美洲|加拿大|不列颠哥伦比亚省:温哥华,49.28,-123.12',
+  '北美洲|加拿大|艾伯塔省:卡尔加里,51.04,-114.07',
+  '北美洲|墨西哥|墨西哥城联邦区:墨西哥城,19.43,-99.13',
+  '北美洲|墨西哥|瓜纳华托州:瓜纳华托,21.02,-101.26',
+  '北美洲|古巴|哈瓦那省:哈瓦那,23.11,-82.37',
+  '北美洲|巴拿马|巴拿马省:巴拿马城,8.98,-79.52',
+
+  '南美洲|巴西|里约热内卢州:里约热内卢,-22.91,-43.17',
+  '南美洲|巴西|圣保罗州:圣保罗,-23.55,-46.63',
+  '南美洲|巴西|联邦区:巴西利亚,-15.79,-47.88',
+  '南美洲|阿根廷|布宜诺斯艾利斯自治市:布宜诺斯艾利斯,-34.60,-58.38',
+  '南美洲|智利|圣地亚哥首都大区:圣地亚哥,-33.45,-70.67',
+  '南美洲|秘鲁|利马大区:利马,-12.05,-77.04',
+  '南美洲|秘鲁|库斯科大区:库斯科,-13.53,-71.97',
+  '南美洲|哥伦比亚|波哥大首都区:波哥大,4.71,-74.07',
+  '南美洲|厄瓜多尔|皮钦查省:基多,-0.18,-78.47',
+
+  '大洋洲|澳大利亚|新南威尔士州:悉尼,-33.87,151.21',
+  '大洋洲|澳大利亚|维多利亚州:墨尔本,-37.81,144.96',
+  '大洋洲|澳大利亚|昆士兰州:布里斯班,-27.47,153.03',
+  '大洋洲|澳大利亚|西澳大利亚州:珀斯,-31.95,115.86',
+  '大洋洲|澳大利亚|北领地:爱丽斯泉,-23.70,133.88;乌鲁鲁,-25.34,131.04',
+  '大洋洲|新西兰|奥克兰大区:奥克兰,-36.85,174.76',
+  '大洋洲|新西兰|坎特伯雷大区:基督城,-43.53,172.64',
+  '大洋洲|斐济|中央大区:苏瓦,-18.14,178.44',
+];
+
+const HIERARCHY_GAZETTEER = [];
+for (const line of RAW_HIERARCHY_GROUPS) {
+  const colonIdx = line.indexOf(':');
+  const [continent, country, province] = line.slice(0, colonIdx).split('|');
+  const cities = line.slice(colonIdx + 1).split(';');
+  for (const entry of cities) {
+    const [city, latStr, lngStr] = entry.split(',');
+    HIERARCHY_GAZETTEER.push({
+      continent,
+      country,
+      province,
+      city,
+      lat: Number(latStr),
+      lng: Number(lngStr),
+    });
+  }
+}
+
+const HIDER_FEATURE_TAGS = [
+  '城市建筑',
+  '名胜古迹',
+  '沿海海岛',
+  '江河湖畔',
+  '沙漠戈壁',
+  '山林梯田',
+  '几何奇观',
+  '机场港口',
+];
+
+function fallbackContinent(lat, lng) {
+  if (isPointInChina(lng, lat)) return '亚洲';
+  if (lat >= 35 && lng >= -11 && lng <= 42) return '欧洲';
+  if (lat >= -36 && lat < 36 && lng >= -18 && lng <= 52) return '非洲';
+  if (lat >= 8 && lng >= -170 && lng <= -50) return '北美洲';
+  if (lat < 8 && lng >= -85 && lng <= -32) return '南美洲';
+  if (lat <= -10 && lng >= 110 && lng <= 180) return '大洋洲';
+  return '亚洲';
+}
+
+function resolveHierarchyLocation(target) {
+  // Explicit hierarchy on curated wonders takes priority if provided
+  if (target.hierarchy && target.hierarchy.length >= 4) {
+    return {
+      continent: target.hierarchy[0],
+      country: target.hierarchy[1],
+      province: target.hierarchy[2],
+      city: target.hierarchy[3],
+      distToCityKm: 0,
+    };
+  }
+
+  const inChina = isPointInChina(target.lng, target.lat);
+  let best = null;
+  let bestDist = Infinity;
+
+  for (const item of HIERARCHY_GAZETTEER) {
+    // Prevent border spillover between China and neighboring countries
+    if (inChina && item.country !== '中国') continue;
+    if (!inChina && item.country === '中国') continue;
+    const d = haversineKm(target.lat, target.lng, item.lat, item.lng);
+    if (d < bestDist) {
+      bestDist = d;
+      best = item;
+    }
+  }
+
+  if (!best) {
+    return {
+      continent: fallbackContinent(target.lat, target.lng),
+      country: inChina ? '中国' : '海外区域',
+      province: '未知行政区',
+      city: '未知城市',
+      distToCityKm: 999,
+    };
+  }
+
+  const cityLabel =
+    bestDist <= 45
+      ? best.city
+      : `${best.city}周边 (约 ${Math.round(bestDist / 10) * 10} km)`;
+
+  return {
+    continent: best.continent,
+    country: best.country,
+    province: best.province,
+    city: cityLabel,
+    distToCityKm: bestDist,
+  };
+}
+
+/**
+ * Deterministic offset point so the "Search Zone Circle" contains the target
+ * without placing the target dead-center in the circle.
+ */
+function destinationPoint(lat, lng, bearingDeg, distKm) {
+  const R = 6371.0088;
+  const toRad = (d) => (d * Math.PI) / 180;
+  const toDeg = (r) => (r * 180) / Math.PI;
+
+  const delta = distKm / R;
+  const theta = toRad(bearingDeg);
+  const phi1 = toRad(lat);
+  const lam1 = toRad(lng);
+
+  const sinPhi2 =
+    Math.sin(phi1) * Math.cos(delta) + Math.cos(phi1) * Math.sin(delta) * Math.cos(theta);
+  const phi2 = Math.asin(Math.max(-1, Math.min(1, sinPhi2)));
+  const y = Math.sin(theta) * Math.sin(delta) * Math.cos(phi1);
+  const x = Math.cos(delta) - Math.sin(phi1) * Math.sin(phi2);
+  const lam2 = lam1 + Math.atan2(y, x);
+
+  const outLat = toDeg(phi2);
+  const outLng = ((((toDeg(lam2) + 180) % 360) + 360) % 360) - 180;
+  return { lat: +outLat.toFixed(5), lng: +outLng.toFixed(5) };
+}
+
+/**
+ * True 96-vertex Haversine geodesic circle (eliminates Web Mercator L.circle kilometer drift!)
+ */
+function geodesicCircleLatLngs(centerLat, centerLng, radiusKm, steps = 96) {
+  const pts = [];
+  let prevLng = centerLng;
+  for (let i = 0; i <= steps; i++) {
+    const bearing = (i / steps) * 360;
+    const p = destinationPoint(centerLat, centerLng, bearing, radiusKm);
+    let unwrappedLng = p.lng;
+    while (unwrappedLng - prevLng > 180) unwrappedLng -= 360;
+    while (unwrappedLng - prevLng < -180) unwrappedLng += 360;
+    prevLng = unwrappedLng;
+    pts.push([p.lat, unwrappedLng]);
+  }
+  return pts;
+}
+
+/**
+ * Build progressive narrowing location clues:
+ *   Index 0 (unlocked at start): 地表形态与暗号提示
+ *   Index 1 (Step 1/4 · 大洲): e.g. "亚洲"
+ *   Index 2 (Step 2/4 · 国家): e.g. "亚洲 › 中国"
+ *   Index 3 (Step 3/4 · 省/州): e.g. "亚洲 › 中国 › 山东省"
+ *   Index 4 (Step 4/4 · 城市 + 搜寻圈): e.g. "亚洲 › 中国 › 山东省 › 青岛市"
+ */
+function buildProgressiveClues(target) {
+  const loc = resolveHierarchyLocation(target);
+  const tagPrefix = target.featureTag ? `【${target.featureTag}】` : '';
+  const baseRiddle = `${tagPrefix}${target.hint || '仔细观察屋顶结构、河道或海岸肌理'}`;
+
+  const step1Path = loc.continent;
+  const step2Path = `${loc.continent} › ${loc.country}`;
+  const step3Path =
+    target.allowGeoHints === false
+      ? `${step2Path} › （躲藏者已隐藏省级提示）`
+      : `${step2Path} › ${loc.province}`;
+  const step4Path =
+    target.allowGeoHints === false
+      ? `${step2Path} › 已标出雷达大致搜寻圈`
+      : loc.province === loc.city
+        ? `${step3Path}（已标出大致搜寻圈）`
+        : `${step3Path} › ${loc.city}`;
+
+  const zoneRadiusKm = Math.max(75, Math.min(240, (target.captureKm || 25) * 3.5));
+  const seedAngle = Math.abs(Math.round(target.lat * 997 + target.lng * 613)) % 360;
+  const offsetKm = zoneRadiusKm * 0.45;
+  const zoneCenter = destinationPoint(target.lat, target.lng, seedAngle, offsetKm);
+
+  return [
+    {
+      level: 0,
+      badge: '特征暗号',
+      title: '初始形态与暗号线索',
+      shortPath: baseRiddle,
+      text: baseRiddle,
+    },
+    {
+      level: 1,
+      badge: '范围 1/4',
+      title: '第一级缩小 · 所在大洲',
+      shortPath: step1Path,
+      text: step1Path,
+    },
+    {
+      level: 2,
+      badge: '范围 2/4',
+      title: '第二级缩小 · 所在国家',
+      shortPath: step2Path,
+      text: step2Path,
+    },
+    {
+      level: 3,
+      badge: '范围 3/4',
+      title: '第三级缩小 · 所在省 / 州',
+      shortPath: step3Path,
+      text: step3Path,
+    },
+    {
+      level: 4,
+      badge: '范围 4/4',
+      title: '第四级缩小 · 邻近城市与搜寻圈',
+      shortPath: step4Path,
+      text: `${step4Path}（地图已绘出半径约 ${Math.round(zoneRadiusKm)} km 黄色虚线搜寻圈）`,
+      beacon: {
+        lat: zoneCenter.lat,
+        lng: zoneCenter.lng,
+        radiusKm: zoneRadiusKm,
+      },
+    },
+  ];
+}
+
+
 // === app.js ===
 const MAX_PINS = 6;
 const MAX_FOG = 2;
+const RANGE_RING_THRESHOLD_KM = 300;
 const STORAGE_SOLVED_KEY = 'whs_solved_wonders_v1';
 
 const INSPIRATION_SPOTS = [
-  { name: '山西平遥古城龟城肌理', ...wgs84ToGcj02(37.2016, 112.1765), zoom: 15 },
-  { name: '广东肇庆八卦村黎槎古村', ...wgs84ToGcj02(23.0218, 112.5673), zoom: 17 },
-  { name: '上海滴水湖正圆人工湖', ...wgs84ToGcj02(30.8975, 121.9355), zoom: 14 },
-  { name: '西班牙巴塞罗那扩展区八角街块', lat: 41.3948, lng: 2.1665, zoom: 16 },
-  { name: '法国巴黎凯旋门十二放射大道', lat: 48.8738, lng: 2.2950, zoom: 16 },
-  { name: '沙特瓦迪达瓦西尔沙漠圆形农场', lat: 20.3245, lng: 44.8432, zoom: 13 },
-  { name: '意大利维苏威火山巨型火山口', lat: 40.8213, lng: 14.4260, zoom: 15 },
-  { name: '澳大利亚乌鲁鲁巨型红色独石', lat: -25.3444, lng: 131.0369, zoom: 14 },
-  { name: '墨西哥瓜纳华托圆形农田', lat: 20.4150, lng: -101.1480, zoom: 14 },
-  { name: '马尔代夫环礁珊瑚泻湖链', lat: 4.2105, lng: 73.5410, zoom: 14 },
+  { name: '山东青岛五四广场海湾', tag: '沿海海岛', ...wgs84ToGcj02(36.0638, 120.3863), zoom: 16 },
+  { name: '山西平遥古城龟城肌理', tag: '名胜古迹', ...wgs84ToGcj02(37.2016, 112.1765), zoom: 15 },
+  { name: '广东肇庆八卦村黎槎古村', tag: '几何奇观', ...wgs84ToGcj02(23.0218, 112.5673), zoom: 17 },
+  { name: '上海滴水湖正圆人工湖', tag: '几何奇观', ...wgs84ToGcj02(30.8975, 121.9355), zoom: 14 },
+  { name: '西班牙巴塞罗那扩展区八角街块', tag: '城市建筑', lat: 41.3948, lng: 2.1665, zoom: 16 },
+  { name: '法国巴黎凯旋门十二放射大道', tag: '城市建筑', lat: 48.8738, lng: 2.2950, zoom: 16 },
+  { name: '沙特瓦迪达瓦西尔沙漠圆形农场', tag: '沙漠戈壁', lat: 20.3245, lng: 44.8432, zoom: 13 },
+  { name: '意大利维苏威火山巨型火山口', tag: '山林梯田', lat: 40.8213, lng: 14.4260, zoom: 15 },
+  { name: '澳大利亚乌鲁鲁巨型红色独石', tag: '沙漠戈壁', lat: -25.3444, lng: 131.0369, zoom: 14 },
+  { name: '墨西哥瓜纳华托圆形农田', tag: '几何奇观', lat: 20.4150, lng: -101.1480, zoom: 14 },
+  { name: '马尔代夫环礁珊瑚泻湖链', tag: '沿海海岛', lat: 4.2105, lng: 73.5410, zoom: 14 },
 ];
 
 function normalizeLng(lng) {
   return ((((lng + 180) % 360) + 360) % 360) - 180;
 }
 
+function nearestLngTo(lng, refLng) {
+  let out = lng;
+  while (out - refLng > 180) out -= 360;
+  while (out - refLng < -180) out += 360;
+  return out;
+}
+
 function formatLatLng(lat, lng, zoom) {
   const ns = lat >= 0 ? 'N' : 'S';
   const ew = lng >= 0 ? 'E' : 'W';
   return `${Math.abs(lat).toFixed(2)}°${ns} ${Math.abs(lng).toFixed(2)}°${ew} · Z${zoom}`;
+}
+
+function renderBearingArrowSvg(bearingDeg, color = 'currentColor') {
+  const rot = Math.round(Number(bearingDeg) || 0);
+  return `<svg class="dir-arrow-svg" style="transform:rotate(${rot}deg)" viewBox="0 0 16 16" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="13" x2="8" y2="3"></line><polyline points="4,7 8,3 12,7"></polyline></svg>`;
 }
 
 function triggerHaptic(pattern) {
@@ -3506,11 +4261,16 @@ async function copyTextSafe(text) {
 // Application State
 const state = {
   mode: 'seek', // 'seek' | 'hide'
+  sessionId: 0,
   wonderIndex: 0,
   currentTarget: null,
+  clues: [],
+  geoStep: 0, // 0 = base riddle only; 1 = 大洲; 2 = 国家; 3 = 省/州; 4 = 城市 + 搜寻圈
+  searchZoneDrawn: false,
   activeAltitudeIdx: 0,
   unlockedAltitudeIdx: 0,
   pins: [],
+  lastPathLng: null,
   fogLeft: MAX_FOG,
   roundOver: false,
   roundWon: false,
@@ -3523,6 +4283,8 @@ const state = {
     captureKm: 25,
     rotateDeg: 0,
     monochrome: false,
+    allowGeoHints: true,
+    featureTag: '',
   },
 };
 
@@ -3539,6 +4301,7 @@ const el = {
   clueCanvas: document.getElementById('clue-canvas'),
   scopeLoading: document.getElementById('scope-loading'),
   scopeZoomPill: document.getElementById('scope-zoom-pill'),
+  scopeCamoPill: document.getElementById('scope-camo-pill'),
   scopeHintText: document.getElementById('scope-hint-text'),
   scopeCamoTags: document.getElementById('scope-camo-tags'),
   scopeTapCue: document.getElementById('scope-tap-cue'),
@@ -3557,12 +4320,20 @@ const el = {
 
   btnOpenWonders: document.getElementById('btn-open-wonders'),
   currentStageLabel: document.getElementById('current-stage-label'),
+  btnOpenClues: document.getElementById('btn-open-clues'),
+  clueBtnLabel: document.getElementById('clue-btn-label'),
   ammoPips: document.getElementById('ammo-pips'),
   coordReadout: document.getElementById('coord-readout'),
   deltaBadge: document.getElementById('delta-badge'),
 
   seekDeckBody: document.getElementById('seek-deck-body'),
   hideDeckBody: document.getElementById('hide-deck-body'),
+  liveClueBar: document.getElementById('live-clue-bar'),
+  btnLiveClueDetail: document.getElementById('btn-live-clue-detail'),
+  liveClueTag: document.getElementById('live-clue-tag'),
+  liveClueText: document.getElementById('live-clue-text'),
+  btnQuickNarrow: document.getElementById('btn-quick-narrow'),
+
   pingStrip: document.getElementById('ping-strip'),
   sliceBar: document.getElementById('slice-bar'),
   btnSliceNS: document.getElementById('btn-slice-ns'),
@@ -3578,11 +4349,15 @@ const el = {
   sheetHideSetup: document.getElementById('sheet-hide-setup'),
   terrainWarning: document.getElementById('terrain-warning'),
   hidePreviewCanvas: document.getElementById('hide-preview-canvas'),
+  autoGeoPreview: document.getElementById('auto-geo-preview'),
   hidePreviewCoord: document.getElementById('hide-preview-coord'),
+  featureTagGrid: document.getElementById('feature-tag-grid'),
   inputHideHint: document.getElementById('input-hide-hint'),
   hintCharCounter: document.getElementById('hint-char-counter'),
   inputHideAuthor: document.getElementById('input-hide-author'),
   radiusGroup: document.getElementById('radius-group'),
+  toggleGeohint: document.getElementById('toggle-geohint'),
+  geohintLabel: document.getElementById('geohint-label'),
   toggleRotate: document.getElementById('toggle-rotate'),
   rotateLabel: document.getElementById('rotate-label'),
   toggleMono: document.getElementById('toggle-mono'),
@@ -3613,6 +4388,11 @@ const el = {
   btnGoHideCounter: document.getElementById('btn-go-hide-counter'),
 
   sheetHelp: document.getElementById('sheet-help'),
+
+  sheetClues: document.getElementById('sheet-clues'),
+  clueCardsList: document.getElementById('clue-cards-list'),
+  btnUnlockNextClue: document.getElementById('btn-unlock-next-clue'),
+  btnFlySearchZone: document.getElementById('btn-fly-search-zone'),
 };
 
 const ALL_SHEET_IDS = [
@@ -3621,6 +4401,7 @@ const ALL_SHEET_IDS = [
   'sheet-wonders',
   'sheet-result',
   'sheet-help',
+  'sheet-clues',
 ];
 
 // Initialize Leaflet Map
@@ -3643,6 +4424,7 @@ const map = L.map('map', {
 createHybridSatelliteLayer(L).addTo(map);
 
 const fogLayerGroup = L.layerGroup().addTo(map);
+const beaconLayerGroup = L.layerGroup().addTo(map);
 const pingLayerGroup = L.layerGroup().addTo(map);
 const pathPolyline = L.polyline([], {
   color: '#f59e0b',
@@ -3652,6 +4434,15 @@ const pathPolyline = L.polyline([], {
 }).addTo(map);
 
 let toastTimer = null;
+let resultModalTimer = null;
+
+function clearResultModalTimer() {
+  if (resultModalTimer) {
+    clearTimeout(resultModalTimer);
+    resultModalTimer = null;
+  }
+}
+
 function showToast(msg, durationMs = 3000) {
   el.toast.textContent = msg;
   el.toast.classList.remove('is-hidden');
@@ -3665,7 +4456,7 @@ function fireRadarShockwave(colorHex) {
   const ring = el.radarPulseRing;
   ring.style.borderColor = colorHex;
   ring.classList.remove('is-firing');
-  void ring.offsetWidth; // Force reflow for repeatable pulse
+  void ring.offsetWidth;
   ring.classList.add('is-firing');
 }
 
@@ -3724,31 +4515,40 @@ async function refreshClueScope() {
   const z = getTargetZoomForAltitude(target, state.activeAltitudeIdx);
   const altNames = ['近景', '街区', '地貌'];
   el.scopeZoomPill.textContent = `${altNames[state.activeAltitudeIdx]} Z${z}`;
-  el.scopeHintText.textContent = target.hint || '观察地表肌理与河道走势锁定位点';
+  const tagPrefix = target.featureTag ? `[${target.featureTag}] ` : '';
+  el.scopeHintText.textContent = `${tagPrefix}${target.hint || '观察地表肌理与河道走势锁定位点'}`;
 
-  // Altitude dots indicator
   const dots = el.altDots.querySelectorAll('.alt-dot');
   dots.forEach((dot, idx) => {
     dot.classList.toggle('is-unlocked', idx <= state.unlockedAltitudeIdx);
     dot.classList.toggle('is-active', idx === state.activeAltitudeIdx);
   });
 
-  // Camouflage badges
   el.scopeCamoTags.innerHTML = '';
+  const camoParts = [];
   if (target.rotateDeg) {
+    camoParts.push(`已转${target.rotateDeg}°`);
     const tag = document.createElement('span');
     tag.className = 'camo-tag';
-    tag.textContent = '方向已打乱';
+    tag.textContent = `线索图已转 ${target.rotateDeg}°`;
     el.scopeCamoTags.appendChild(tag);
   }
   if (target.monochrome) {
+    camoParts.push('黑白');
     const tag = document.createElement('span');
     tag.className = 'camo-tag';
     tag.textContent = '黑白侦察照';
     el.scopeCamoTags.appendChild(tag);
   }
+  if (el.scopeCamoPill) {
+    if (camoParts.length > 0) {
+      el.scopeCamoPill.textContent = camoParts.join('·');
+      el.scopeCamoPill.classList.remove('is-hidden');
+    } else {
+      el.scopeCamoPill.classList.add('is-hidden');
+    }
+  }
 
-  // Altitude button states
   el.altBtns.forEach((btn, idx) => {
     const unlocked = idx <= state.unlockedAltitudeIdx;
     btn.disabled = !unlocked;
@@ -3776,6 +4576,119 @@ async function refreshClueScope() {
   }
 }
 
+// Draw Step 4 Jittered Search Zone Circle across world copies
+function ensureSearchZoneDrawn(flyThere = false) {
+  const clue4 = state.clues[4];
+  if (!clue4 || !clue4.beacon) return;
+  const { lat, lng, radiusKm } = clue4.beacon;
+
+  if (!state.searchZoneDrawn) {
+    state.searchZoneDrawn = true;
+    beaconLayerGroup.clearLayers();
+    [-360, 0, 360].forEach((offset) => {
+      const ringPts = geodesicCircleLatLngs(lat, lng + offset, radiusKm, 96);
+      L.polygon(ringPts, {
+        color: '#fbbf24',
+        weight: 2.2,
+        dashArray: '8 6',
+        fillColor: '#f59e0b',
+        fillOpacity: 0.09,
+        interactive: false,
+      }).addTo(beaconLayerGroup);
+    });
+  }
+
+  if (flyThere) {
+    const destLng = nearestLngTo(lng, map.getCenter().lng);
+    const fitZoom = radiusKm > 170 ? 6 : 7;
+    map.flyTo([lat, destLng], fitZoom, { duration: 1.05 });
+  }
+}
+
+function updateCluesUI() {
+  const step = Math.min(4, Math.max(0, state.geoStep));
+  el.btnOpenClues.classList.toggle('is-hidden', state.mode !== 'seek');
+  el.clueBtnLabel.textContent = `范围提示 ${step}/4`;
+
+  const activeClue = state.clues[step] || state.clues[0];
+  if (activeClue) {
+    el.liveClueTag.textContent = activeClue.badge;
+    el.liveClueText.textContent = activeClue.shortPath || activeClue.text;
+    if (step === 0) {
+      el.btnQuickNarrow.textContent = '缩小范围';
+    } else if (step < 4) {
+      el.btnQuickNarrow.textContent = '继续缩小';
+    } else {
+      el.btnQuickNarrow.textContent = '飞搜寻圈';
+    }
+  }
+
+  if (step >= 4) {
+    ensureSearchZoneDrawn(false);
+  }
+}
+
+function renderClueDrawer() {
+  const step = state.geoStep;
+  el.clueCardsList.innerHTML = '';
+
+  const lockedDescriptions = [
+    '',
+    '点击下方按钮或投第 1 针未中后，缩小至所在【大洲】（如：亚洲）',
+    '继续缩小至所在【国家】（如：亚洲 › 中国）',
+    '继续缩小至所在【省 / 州 / 自治区】（如：亚洲 › 中国 › 山东省）',
+    '继续缩小至【具体城市周边】，并在地图绘出黄色虚线大致搜寻圈',
+  ];
+
+  state.clues.forEach((c, idx) => {
+    const unlocked = idx <= step;
+    const card = document.createElement('div');
+    card.className = `clue-card${unlocked ? '' : ' is-locked'}`;
+    card.innerHTML = `
+      <div class="clue-card-head">
+        <span class="clue-card-title">${c.title}</span>
+        <span class="clue-card-badge">${unlocked ? c.badge : '待缩小'}</span>
+      </div>
+      <p class="clue-card-body">${unlocked ? c.text : lockedDescriptions[idx]}</p>
+    `;
+    el.clueCardsList.appendChild(card);
+  });
+
+  if (step >= 4) {
+    el.btnUnlockNextClue.disabled = true;
+    el.btnUnlockNextClue.textContent = '已缩小至最精确范围 (4/4)';
+    el.btnFlySearchZone.classList.remove('is-hidden');
+  } else {
+    el.btnUnlockNextClue.disabled = false;
+    const nextNames = ['所在大洲 (1/4)', '所在国家 (2/4)', '所在省 / 州 (3/4)', '邻近城市与搜寻圈 (4/4)'];
+    el.btnUnlockNextClue.textContent = `免费缩小范围：揭晓${nextNames[step]}`;
+    el.btnFlySearchZone.classList.add('is-hidden');
+  }
+}
+
+function unlockNextLocationClue(manual = false) {
+  if (state.geoStep >= 4) return false;
+  state.geoStep += 1;
+  const newlyUnlocked = state.clues[state.geoStep];
+  const isBeacon = state.geoStep === 4;
+
+  if (isBeacon) {
+    ensureSearchZoneDrawn(manual);
+  }
+  updateCluesUI();
+  renderClueDrawer();
+
+  if (manual && newlyUnlocked) {
+    if (isBeacon) {
+      closeSheet('sheet-clues');
+      showToast(`范围锁定：${newlyUnlocked.shortPath}（已标出黄色虚线搜寻圈）`, 3800);
+    } else {
+      showToast(`范围缩小 (${state.geoStep}/4)：${newlyUnlocked.shortPath}`, 3200);
+    }
+  }
+  return true;
+}
+
 function renderAmmoPips() {
   el.ammoPips.classList.toggle('is-hidden', state.mode !== 'seek');
   el.ammoPips.innerHTML = '';
@@ -3792,6 +4705,7 @@ function renderAmmoPips() {
   }
 }
 
+// Always display actual distance + compass direction + warmer/colder delta
 function renderDeltaBadge() {
   if (state.mode !== 'seek' || state.pins.length === 0) {
     el.deltaBadge.classList.add('is-hidden');
@@ -3802,24 +4716,30 @@ function renderDeltaBadge() {
 
   if (latest.thermal.key === 'hit') {
     el.deltaBadge.classList.add('is-hit');
-    el.deltaBadge.textContent = `${latest.thermal.label} · ${formatDistance(latest.distKm)}`;
+    el.deltaBadge.innerHTML = `<span>${latest.thermal.label} · 距目标 ${formatDistance(latest.distKm)}</span>`;
     return;
   }
 
+  const arrowSvg = renderBearingArrowSvg(latest.bearing, 'currentColor');
+  const baseText = `${formatDistance(latest.distKm)} · 往${latest.dirLabel}`;
+
   if (state.pins.length === 1) {
-    el.deltaBadge.classList.add(latest.distKm <= 950 ? 'is-warmer' : 'is-colder');
-    el.deltaBadge.textContent = `首针 ${formatDistance(latest.distKm)} · ${latest.thermal.label}`;
+    el.deltaBadge.classList.add(latest.distKm <= 1100 ? 'is-warmer' : 'is-colder');
+    el.deltaBadge.innerHTML = `${arrowSvg}<span>距目标 ${baseText}</span>`;
     return;
   }
 
   const prev = state.pins[state.pins.length - 2];
   const diff = prev.distKm - latest.distKm;
-  if (diff >= 0) {
+  if (Math.abs(diff) < 0.05) {
     el.deltaBadge.classList.add('is-warmer');
-    el.deltaBadge.textContent = `升温 · 拉近 ${formatDistance(diff)}`;
+    el.deltaBadge.innerHTML = `${arrowSvg}<span>距目标 ${baseText}</span>`;
+  } else if (diff > 0) {
+    el.deltaBadge.classList.add('is-warmer');
+    el.deltaBadge.innerHTML = `${arrowSvg}<span>${baseText} · 近 ${formatDistance(diff)}</span>`;
   } else {
     el.deltaBadge.classList.add('is-colder');
-    el.deltaBadge.textContent = `降温 · 偏远 ${formatDistance(Math.abs(diff))}`;
+    el.deltaBadge.innerHTML = `${arrowSvg}<span>${baseText} · 远 ${formatDistance(Math.abs(diff))}</span>`;
   }
 }
 
@@ -3838,41 +4758,56 @@ function updateSeekControlsUI() {
 
   renderAmmoPips();
   renderDeltaBadge();
+  updateCluesUI();
 
+  // Render ping strip NEWEST FIRST on the left so mobile players always see the latest distance immediately
   el.pingStrip.innerHTML = '';
   if (state.pins.length === 0) {
     el.pingStrip.classList.add('is-empty');
   } else {
     el.pingStrip.classList.remove('is-empty');
-    state.pins.forEach((p, i) => {
+    const newestFirst = [...state.pins].reverse();
+    newestFirst.forEach((p) => {
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'ping-chip tabular';
-      chip.innerHTML = `<span class="ping-dot" style="background:${p.thermal.color}"></span><span>#${i + 1} ${formatDistance(p.distKm)} · ${p.thermal.label}</span>`;
+      const dirPart =
+        p.thermal.key === 'hit'
+          ? p.thermal.label
+          : `往${p.dirLabel} ${renderBearingArrowSvg(p.bearing, p.thermal.color)}`;
+      chip.innerHTML = `<span class="ping-dot" style="background:${p.thermal.color}"></span><span>#${p.num} ${formatDistance(p.distKm)} · ${dirPart}</span>`;
       chip.addEventListener('click', () => {
-        map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 7), { duration: 0.6 });
+        const destLng = nearestLngTo(p.lng, map.getCenter().lng);
+        map.flyTo([p.lat, destLng], Math.max(map.getZoom(), 7), { duration: 0.6 });
       });
       el.pingStrip.appendChild(chip);
     });
-    el.pingStrip.scrollLeft = el.pingStrip.scrollWidth;
+    el.pingStrip.scrollLeft = 0;
   }
 }
 
 function startSeekRound(target, wonderIdx = null) {
+  clearResultModalTimer();
   closeAllSheets();
+  state.sessionId += 1;
   state.mode = 'seek';
   if (typeof wonderIdx === 'number') {
     state.wonderIndex = wonderIdx;
   }
   state.currentTarget = target;
+  state.clues = buildProgressiveClues(target);
+  state.geoStep = 0;
+  state.searchZoneDrawn = false;
   state.activeAltitudeIdx = 0;
   state.unlockedAltitudeIdx = 0;
   state.pins = [];
+  state.lastPathLng = null;
   state.fogLeft = MAX_FOG;
   state.roundOver = false;
   state.roundWon = false;
 
   fogLayerGroup.clearLayers();
+  beaconLayerGroup.clearLayers();
   pingLayerGroup.clearLayers();
   pathPolyline.setLatLngs([]);
   el.sliceBar.classList.add('is-hidden');
@@ -3900,8 +4835,12 @@ function startSeekRound(target, wonderIdx = null) {
 }
 
 function switchToHideMode() {
+  clearResultModalTimer();
   closeAllSheets();
+  state.sessionId += 1;
   state.mode = 'hide';
+  state.roundOver = false;
+
   el.tabSeek.setAttribute('aria-selected', 'false');
   el.tabHide.setAttribute('aria-selected', 'true');
   el.tabCode.setAttribute('aria-selected', 'false');
@@ -3912,11 +4851,43 @@ function switchToHideMode() {
   el.currentStageLabel.textContent = '自由潜伏选点模式';
 
   fogLayerGroup.clearLayers();
+  beaconLayerGroup.clearLayers();
   pingLayerGroup.clearLayers();
   pathPolyline.setLatLngs([]);
   renderAmmoPips();
   renderDeltaBadge();
+  updateCluesUI();
   showToast('滑动缩放地球，把准星对准你想藏身的地方');
+}
+
+function addRadarPinToMap(record, isHit) {
+  const calloutInner = isHit
+    ? `<span>${formatDistance(record.distKm)} · 命中</span>`
+    : `<span>${formatDistance(record.distKm)}</span>${renderBearingArrowSvg(record.bearing, record.thermal.color)}`;
+
+  const html = `
+    <div class="radar-pin-wrap">
+      <div class="radar-pin-callout tabular">${calloutInner}</div>
+      <div class="radar-marker tabular" style="background:${record.thermal.color}">${record.num}</div>
+    </div>
+  `;
+
+  [-360, 0, 360].forEach((offset) => {
+    const icon = L.divIcon({
+      className: '',
+      html,
+      iconSize: [28, 28],
+      iconAnchor: [14, 14],
+    });
+    const marker = L.marker([record.lat, record.lng + offset], { icon }).addTo(pingLayerGroup);
+    marker.on('click', () => {
+      showToast(
+        isHit
+          ? `#${record.num} 已命中目标圈（误差 ${formatDistance(record.distKm)}）`
+          : `#${record.num} 距目标 ${formatDistance(record.distKm)} · 目标在该针${record.dirLabel}方向`
+      );
+    });
+  });
 }
 
 function handleDropPin() {
@@ -3929,7 +4900,15 @@ function handleDropPin() {
 
   const center = map.getCenter();
   const lat = +center.lat.toFixed(5);
-  const lng = +normalizeLng(center.lng).toFixed(5);
+  const rawLng = +center.lng.toFixed(5);
+  const lng = +normalizeLng(rawLng).toFixed(5);
+
+  // Guard against accidental double-tap at the exact same spot (< 50 m)
+  const duplicatePin = state.pins.find((p) => haversineKm(lat, lng, p.lat, p.lng) < 0.05);
+  if (duplicatePin) {
+    showToast(`此处已投过 #${duplicatePin.num} 雷达针（距目标 ${formatDistance(duplicatePin.distKm)}），请移动地球再探测`);
+    return;
+  }
 
   const distKm = haversineKm(lat, lng, target.lat, target.lng);
   const bearing = computeBearing(lat, lng, target.lat, target.lng);
@@ -3937,50 +4916,62 @@ function handleDropPin() {
   const thermal = classifyThermal(distKm, target.captureKm, target.bullseyeKm);
 
   const pinNum = state.pins.length + 1;
-  const record = { num: pinNum, lat, lng, distKm, dirLabel, thermal };
+  const record = { num: pinNum, lat, lng, rawLng, distKm, bearing, dirLabel, thermal };
   state.pins.push(record);
 
   fireRadarShockwave(thermal.color);
 
-  const icon = L.divIcon({
-    className: '',
-    html: `<div class="radar-marker tabular" style="background:${thermal.color}">${pinNum}</div>`,
-    iconSize: [30, 30],
-    iconAnchor: [15, 15],
-  });
-  L.marker([lat, lng], { icon }).addTo(pingLayerGroup);
-  pathPolyline.addLatLng([lat, lng]);
-
   const isHit = distKm <= target.captureKm;
+  addRadarPinToMap(record, isHit);
 
-  if (!isHit && distKm <= 160) {
+  // World-copy-aware shortest path polyline
+  const pathLng = state.lastPathLng === null ? rawLng : nearestLngTo(lng, state.lastPathLng);
+  state.lastPathLng = pathLng;
+  pathPolyline.addLatLng([lat, pathLng]);
+
+  // True 96-vertex Haversine geodesic distance ring when within 300 km
+  if (!isHit && distKm <= RANGE_RING_THRESHOLD_KM) {
     triggerHaptic([20, 55, 32]);
-    L.circle([lat, lng], {
-      radius: distKm * 1000,
-      color: thermal.color,
-      weight: 1.8,
-      dashArray: '5 5',
-      fillColor: thermal.color,
-      fillOpacity: 0.07,
-      interactive: false,
-    }).addTo(pingLayerGroup);
+    [-360, 0, 360].forEach((offset) => {
+      const ringLatLngs = geodesicCircleLatLngs(lat, lng + offset, distKm, 96);
+      L.polygon(ringLatLngs, {
+        color: thermal.color,
+        weight: 1.9,
+        dashArray: '5 5',
+        fillColor: thermal.color,
+        fillOpacity: 0.06,
+        interactive: false,
+      }).addTo(pingLayerGroup);
+    });
   } else if (!isHit) {
     triggerHaptic(18);
   }
 
-  let unlockedNotice = '';
+  // Progressive altitude lens & hierarchical location narrowing auto-unlocks
+  const notices = [];
   if (!isHit && state.pins.length === 1 && state.unlockedAltitudeIdx < 1) {
     state.unlockedAltitudeIdx = 1;
     el.reconScope.classList.add('has-new-unlock');
-    el.scopeTapCue.textContent = '新视野解锁';
-    unlockedNotice = ' · 已解锁街区视野';
+    el.scopeTapCue.textContent = '新图解锁';
+    notices.push('解锁街区视野');
     refreshClueScope();
   } else if (!isHit && state.pins.length === 3 && state.unlockedAltitudeIdx < 2) {
     state.unlockedAltitudeIdx = 2;
     el.reconScope.classList.add('has-new-unlock');
-    el.scopeTapCue.textContent = '地貌已解锁';
-    unlockedNotice = ' · 已解锁高空地貌视野';
+    el.scopeTapCue.textContent = '新图解锁';
+    notices.push('解锁地貌视野');
     refreshClueScope();
+  }
+
+  if (!isHit && state.geoStep < 4 && state.pins.length > state.geoStep) {
+    state.geoStep = Math.min(4, state.pins.length);
+    const stepClue = state.clues[state.geoStep];
+    if (state.geoStep === 4) {
+      ensureSearchZoneDrawn(false);
+      notices.push(`范围：${stepClue.shortPath}`);
+    } else if (stepClue) {
+      notices.push(`范围：${stepClue.shortPath}`);
+    }
   }
 
   if (isHit) {
@@ -3996,10 +4987,17 @@ function handleDropPin() {
   }
 
   updateSeekControlsUI();
-  if (distKm <= 160) {
-    showToast(`#${pinNum} 距离 ${formatDistance(distKm)} (${thermal.label}) · 已绘出测距环！`, 3600);
+  const suffix = notices.length ? ` · ${notices.join(' / ')}` : '';
+  if (distKm <= RANGE_RING_THRESHOLD_KM) {
+    showToast(
+      `#${pinNum} 距目标 ${formatDistance(distKm)} (往${dirLabel}) · 已绘精确测距环${suffix}`,
+      3600
+    );
   } else {
-    showToast(`#${pinNum} 距离 ${formatDistance(distKm)} · ${thermal.label}${unlockedNotice}`, 3200);
+    showToast(
+      `#${pinNum} 距目标 ${formatDistance(distKm)} · 目标在${dirLabel}方向${suffix}`,
+      3300
+    );
   }
 }
 
@@ -4073,9 +5071,11 @@ function applyFogSlice(axis) {
 }
 
 function finishRound(won, lastPin) {
+  const activeSession = state.sessionId;
   state.roundOver = true;
   state.roundWon = won;
   state.unlockedAltitudeIdx = 2;
+  state.geoStep = 4;
   el.reconScope.classList.remove('has-new-unlock');
   refreshClueScope();
 
@@ -4085,28 +5085,34 @@ function finishRound(won, lastPin) {
     saveSolvedSet(state.solvedSet);
   }
 
-  const targetIcon = L.divIcon({
-    className: '',
-    html: '<div class="target-reveal-marker"></div>',
-    iconSize: [34, 34],
-    iconAnchor: [17, 17],
-  });
-  L.marker([target.lat, target.lng], { icon: targetIcon }).addTo(pingLayerGroup);
+  const refLng = map.getCenter().lng;
+  const targetDisplayLng = nearestLngTo(target.lng, refLng);
 
-  L.circle([target.lat, target.lng], {
-    radius: target.captureKm * 1000,
-    color: '#10b981',
-    weight: 2,
-    fillColor: '#10b981',
-    fillOpacity: 0.14,
-    interactive: false,
-  }).addTo(pingLayerGroup);
+  [-360, 0, 360].forEach((offset) => {
+    const targetIcon = L.divIcon({
+      className: '',
+      html: '<div class="target-reveal-marker"></div>',
+      iconSize: [34, 34],
+      iconAnchor: [17, 17],
+    });
+    L.marker([target.lat, target.lng + offset], { icon: targetIcon }).addTo(pingLayerGroup);
+
+    const capPts = geodesicCircleLatLngs(target.lat, target.lng + offset, target.captureKm, 72);
+    L.polygon(capPts, {
+      color: '#10b981',
+      weight: 2,
+      fillColor: '#10b981',
+      fillOpacity: 0.14,
+      interactive: false,
+    }).addTo(pingLayerGroup);
+  });
 
   const bestPin = state.pins.reduce((best, cur) => (cur.distKm < best.distKm ? cur : best), lastPin);
+  const bestPinDisplayLng = nearestLngTo(bestPin.lng, targetDisplayLng);
   L.polyline(
     [
-      [bestPin.lat, bestPin.lng],
-      [target.lat, target.lng],
+      [bestPin.lat, bestPinDisplayLng],
+      [target.lat, targetDisplayLng],
     ],
     { color: '#10b981', weight: 2.5, dashArray: '4 6' }
   ).addTo(pingLayerGroup);
@@ -4130,7 +5136,6 @@ function finishRound(won, lastPin) {
     ? `第 ${state.pins.length}/${MAX_PINS} 针锁定 · 迷雾切割 ${fogUsed} 次`
     : `${MAX_PINS} 针未进包围圈 · 迷雾切割 ${fogUsed} 次`;
 
-  // Populate thermal trail pills
   el.resultTrail.innerHTML = '';
   state.pins.forEach((p, i) => {
     const pill = document.createElement('span');
@@ -4142,26 +5147,59 @@ function finishRound(won, lastPin) {
   if (target.story) {
     el.resultStory.textContent = `${target.region} — ${target.story}`;
   } else {
-    el.resultStory.textContent = `真实藏身坐标：${formatLatLng(target.lat, target.lng, target.clueZoom)}。暗号提示：“${target.hint}”`;
+    const fullHierarchy = state.clues[4]?.shortPath || '';
+    el.resultStory.textContent = `真实位置：${fullHierarchy}（${formatLatLng(target.lat, target.lng, target.clueZoom)}）。暗号提示：“${target.hint}”`;
   }
 
   el.btnNextRound.textContent = target.isCustom ? '去挑战全球卫星奇观' : '挑战下一处卫星奇观';
 
   const revealZoom = Math.min(16, Math.max(11, (target.clueZoom || 16) - 1));
-  map.flyTo([target.lat, target.lng], revealZoom, { duration: 1.35 });
+  map.flyTo([target.lat, targetDisplayLng], revealZoom, { duration: 1.35 });
 
-  setTimeout(() => {
-    if (state.roundOver) openSheet('sheet-result');
+  clearResultModalTimer();
+  resultModalTimer = setTimeout(() => {
+    if (state.roundOver && state.mode === 'seek' && state.sessionId === activeSession) {
+      openSheet('sheet-result');
+    }
   }, 1150);
+}
+
+function renderFeatureTagChips() {
+  el.featureTagGrid.innerHTML = '';
+  HIDER_FEATURE_TAGS.forEach((tag) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    const active = state.draftHide.featureTag === tag;
+    chip.className = `tag-chip${active ? ' is-active' : ''}`;
+    chip.textContent = tag;
+    chip.addEventListener('click', () => {
+      state.draftHide.featureTag = state.draftHide.featureTag === tag ? '' : tag;
+      renderFeatureTagChips();
+    });
+    el.featureTagGrid.appendChild(chip);
+  });
 }
 
 async function updateHideDraftPreview() {
   const d = state.draftHide;
   el.hidePreviewCoord.textContent = `Z${d.clueZoom} 局部侦察窗`;
+  el.geohintLabel.textContent = d.allowGeoHints ? '开' : '关';
+  el.toggleGeohint.setAttribute('aria-pressed', d.allowGeoHints ? 'true' : 'false');
   el.rotateLabel.textContent = `${d.rotateDeg}°`;
   el.toggleRotate.setAttribute('aria-pressed', d.rotateDeg !== 0 ? 'true' : 'false');
   el.monoLabel.textContent = d.monochrome ? '开' : '关';
   el.toggleMono.setAttribute('aria-pressed', d.monochrome ? 'true' : 'false');
+
+  const sampleClues = buildProgressiveClues({
+    isCustom: true,
+    lat: d.lat,
+    lng: d.lng,
+    captureKm: d.captureKm,
+    allowGeoHints: d.allowGeoHints,
+    featureTag: d.featureTag,
+    hint: el.inputHideHint.value.trim(),
+  });
+  el.autoGeoPreview.textContent = `找方将按此层级逐级缩小范围：${sampleClues[4].shortPath}`;
 
   const stats = await renderClueCanvas(el.hidePreviewCanvas, {
     lat: d.lat,
@@ -4186,6 +5224,8 @@ function buildCustomTargetFromDraft() {
     captureKm: d.captureKm,
     rotateDeg: d.rotateDeg,
     monochrome: d.monochrome,
+    allowGeoHints: d.allowGeoHints,
+    featureTag: d.featureTag,
     hint,
     author,
   });
@@ -4256,6 +5296,36 @@ el.btnOpenHelp.addEventListener('click', () => {
   openSheet('sheet-help');
 });
 
+el.btnOpenClues.addEventListener('click', () => {
+  if (state.mode !== 'seek') return;
+  renderClueDrawer();
+  openSheet('sheet-clues');
+});
+
+el.btnLiveClueDetail.addEventListener('click', () => {
+  if (state.mode !== 'seek') return;
+  renderClueDrawer();
+  openSheet('sheet-clues');
+});
+
+el.btnQuickNarrow.addEventListener('click', () => {
+  if (state.mode !== 'seek') return;
+  if (state.geoStep < 4) {
+    unlockNextLocationClue(true);
+  } else {
+    ensureSearchZoneDrawn(true);
+  }
+});
+
+el.btnUnlockNextClue.addEventListener('click', () => {
+  unlockNextLocationClue(true);
+});
+
+el.btnFlySearchZone.addEventListener('click', () => {
+  closeSheet('sheet-clues');
+  ensureSearchZoneDrawn(true);
+});
+
 el.scopeToggleArea.addEventListener('click', () => {
   const expanded = el.reconScope.classList.toggle('is-expanded');
   el.reconScope.classList.remove('has-new-unlock');
@@ -4300,14 +5370,15 @@ el.btnDropPin.addEventListener('click', handleDropPin);
 el.btnRandomSpot.addEventListener('click', () => {
   const spot = INSPIRATION_SPOTS[state.inspirationIdx % INSPIRATION_SPOTS.length];
   state.inspirationIdx += 1;
-  map.flyTo([spot.lat, spot.lng], spot.zoom, { duration: 1.1 });
+  state.draftHide.featureTag = spot.tag || '';
+  map.setView([spot.lat, spot.lng], spot.zoom, { animate: true });
   showToast(`灵感地标：${spot.name}`);
 });
 
 el.btnLockHide.addEventListener('click', () => {
   const curZoom = Math.round(map.getZoom());
-  if (curZoom < 11) {
-    map.flyTo(map.getCenter(), 15, { duration: 0.8 });
+  if (curZoom < 10) {
+    map.setView(map.getCenter(), 15, { animate: true });
     showToast('已为你拉近至地面高度，微调准星后再次点击锁定即可');
     return;
   }
@@ -4315,7 +5386,11 @@ el.btnLockHide.addEventListener('click', () => {
   state.draftHide.lat = +c.lat.toFixed(5);
   state.draftHide.lng = +normalizeLng(c.lng).toFixed(5);
   state.draftHide.clueZoom = Math.max(13, Math.min(17, curZoom));
+  if (el.hintCharCounter) {
+    el.hintCharCounter.textContent = `${el.inputHideHint.value.length} / 24`;
+  }
   el.shareResultBox.classList.add('is-hidden');
+  renderFeatureTagChips();
   openSheet('sheet-hide-setup');
   updateHideDraftPreview();
 });
@@ -4332,6 +5407,11 @@ el.radiusGroup.querySelectorAll('.seg-btn').forEach((btn) => {
     btn.classList.add('is-active');
     state.draftHide.captureKm = Number(btn.dataset.radius);
   });
+});
+
+el.toggleGeohint.addEventListener('click', () => {
+  state.draftHide.allowGeoHints = !state.draftHide.allowGeoHints;
+  updateHideDraftPreview();
 });
 
 el.toggleRotate.addEventListener('click', () => {
@@ -4364,9 +5444,10 @@ el.btnCopyChallenge.addEventListener('click', async () => {
     !baseUrl.includes('127.0.0.1') &&
     !baseUrl.includes('localhost');
   const shareLink = isPublicHttp ? `${baseUrl}#c=${customTarget.rawCode}` : '';
+  const tagWord = customTarget.featureTag ? `【${customTarget.featureTag}】` : '';
   const shareText = shareLink
-    ? `我在地球卫星图上藏好了！暗号：“${customTarget.hint}”（误差 ${customTarget.captureKm}km 内算抓到）。点开免注册抓我：${shareLink}`
-    : `我在【卫星躲猫猫】藏好了！暗号：“${customTarget.hint}”（误差 ${customTarget.captureKm}km 内算抓到），复制本条口令打开游戏点【暗号对战】粘贴即玩：${customTarget.rawCode}`;
+    ? `我在地球卫星图上藏好了！线索：${tagWord}“${customTarget.hint}”（误差 ${customTarget.captureKm}km 内算抓到）。点开免注册抓我：${shareLink}`
+    : `我在【卫星躲猫猫】藏好了！线索：${tagWord}“${customTarget.hint}”（误差 ${customTarget.captureKm}km 内算抓到），复制本条口令打开游戏点【暗号对战】粘贴即玩：${customTarget.rawCode}`;
 
   const copied = await copyTextSafe(shareText);
   el.shareResultBox.classList.remove('is-hidden');
@@ -4400,8 +5481,8 @@ el.btnNextRound.addEventListener('click', () => {
 
 el.btnCopyScore.addEventListener('click', async () => {
   const target = state.currentTarget;
-  if (!target) return;
-  const tags = state.pins.map((p) => `[${p.thermal.label}]`).join(' → ');
+  if (!target || state.pins.length === 0) return;
+  const tags = state.pins.map((p) => `[${formatDistance(p.distKm)}·${p.thermal.label}]`).join(' → ');
   const best = state.pins.reduce((a, b) => (a.distKm < b.distKm ? a : b), state.pins[0]);
   const summary = `【卫星躲猫猫】${target.title}\n轨迹：${tags}\n最近距离：${formatDistance(best.distKm)}（${state.roundWon ? `${state.pins.length}针成功抓获` : '遗憾擦肩'}）`;
   const ok = await copyTextSafe(summary);

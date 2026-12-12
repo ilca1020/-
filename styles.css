@@ -338,11 +338,30 @@ button:disabled {
 .scope-pill {
   padding: 4px 8px;
   border-radius: 7px;
-  background: rgba(7, 13, 21, 0.84);
+  background: rgba(7, 13, 21, 0.86);
   color: var(--ink-primary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.scope-camo-pill {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: rgba(190, 24, 93, 0.9);
+  color: #fff1f2;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.scope-camo-pill.is-hidden {
+  display: none;
 }
 
 .scope-expand-hint {
@@ -383,7 +402,7 @@ button:disabled {
 }
 
 .alt-dot {
-  width: 14px;
+  width: 11px;
   height: 4px;
   border-radius: 2px;
   background: rgba(134, 164, 193, 0.24);
@@ -402,11 +421,12 @@ button:disabled {
   font-size: 11px;
   font-weight: 600;
   color: var(--ink-muted);
+  white-space: nowrap;
 }
 
 .scope-hint-text {
   margin: 0;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.38;
   color: var(--ink-secondary);
   display: -webkit-box;
@@ -444,7 +464,7 @@ button:disabled {
   border-radius: 8px;
   background: var(--bg-elevated);
   color: var(--ink-secondary);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   text-align: center;
   transition: background-color 160ms ease-out, color 160ms ease-out;
@@ -630,44 +650,137 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 8px;
 }
 
 .target-header-inline {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex: 1;
   min-width: 0;
 }
 
 .target-name-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 7px 11px;
+  gap: 4px;
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 34px;
+  padding: 6px 9px;
   border-radius: 9px;
   background: var(--bg-elevated);
   color: var(--ink-primary);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
-  max-width: 226px;
+  transition: background-color 150ms ease-out;
+}
+
+.target-name-btn > span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  transition: background-color 150ms ease-out;
+}
+
+.target-name-btn > svg {
+  flex-shrink: 0;
 }
 
 .target-name-btn:hover {
   background: var(--bg-control);
 }
 
+.clue-pill-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--accent-amber-bright);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out;
+}
+
+.clue-pill-btn:hover {
+  background: rgba(245, 158, 11, 0.25);
+}
+
+.clue-pill-btn.is-hidden {
+  display: none;
+}
+
+/* Live Location Funnel Bar inside Seek Deck */
+.live-clue-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 5px 4px 9px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+}
+
+.live-clue-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 0;
+  text-align: left;
+}
+
+.live-clue-tag {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.live-clue-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live-clue-action {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: rgba(245, 158, 11, 0.18);
+  color: var(--accent-amber-bright);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out;
+}
+
+.live-clue-action:hover {
+  background: rgba(245, 158, 11, 0.28);
+}
+
 /* 6-Slot Thermal Ammo Pips */
 .ammo-pips {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   flex-shrink: 0;
 }
 
@@ -676,7 +789,7 @@ button:disabled {
 }
 
 .ammo-pip {
-  width: 15px;
+  width: 12px;
   height: 5px;
   border-radius: 3px;
   background: rgba(245, 158, 11, 0.34);
@@ -691,13 +804,14 @@ button:disabled {
   transform: scaleY(1.2);
 }
 
-/* Telemetry Sub-Row (Coordinates + Warmer/Colder Delta) */
+/* Telemetry Sub-Row (Coordinates + Distance/Bearing/Delta, zero overflow on 360-390px) */
 .telemetry-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  margin-bottom: 8px;
 }
 
 .coord-readout {
@@ -710,11 +824,14 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  max-width: 100%;
   padding: 2px 8px;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .delta-badge.is-hidden {
@@ -916,11 +1033,16 @@ button:disabled {
 }
 
 .sheet-header {
+  position: sticky;
+  top: -12px;
+  z-index: 4;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  padding: 6px 0 12px;
+  margin-bottom: 8px;
+  background: var(--bg-panel-solid);
 }
 
 .sheet-title {
@@ -1065,22 +1187,108 @@ button:disabled {
 
 .toggle-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
 }
 
 .toggle-btn {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 44px;
-  padding: 10px 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-height: 48px;
+  padding: 8px 10px;
   border-radius: var(--radius-control);
   background: var(--bg-elevated);
   color: var(--ink-secondary);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.tag-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag-chip {
+  min-height: 34px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background-color 140ms ease-out, color 140ms ease-out;
+}
+
+.tag-chip:hover {
+  background: var(--bg-control);
+  color: var(--ink-primary);
+}
+
+.tag-chip.is-active {
+  background: rgba(245, 158, 11, 0.2);
+  color: var(--accent-amber-bright);
+  outline: 1.5px solid var(--accent-amber);
+}
+
+/* Clue Cards inside Sheet 6 */
+.clue-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.clue-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+}
+
+.clue-card.is-locked {
+  opacity: 0.62;
+}
+
+.clue-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.clue-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.clue-card-badge {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.clue-card.is-locked .clue-card-badge {
+  background: var(--bg-control);
+  color: var(--ink-muted);
+}
+
+.clue-card-body {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.btn-secondary.is-hidden {
+  display: none;
 }
 
 .toggle-btn[aria-pressed="true"] {
@@ -1343,19 +1551,51 @@ button:disabled {
   color: var(--ink-secondary);
 }
 
-/* Map Custom Markers */
+/* Map Custom Markers (Dot + Floating Distance & Direction Callout Pill) */
+.radar-pin-wrap {
+  position: relative;
+  width: 28px;
+  height: 28px;
+}
+
 .radar-marker {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   font-size: 12px;
   font-weight: 800;
   color: #071018;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.72);
   border: 2.5px solid #f1f6fc;
+}
+
+.radar-pin-callout {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 5px);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: rgba(8, 15, 24, 0.94);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.68), var(--specular-top);
+  color: #f1f6fc;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.dir-arrow-svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  display: inline-block;
 }
 
 .target-reveal-marker {
@@ -1457,6 +1697,18 @@ button:disabled {
 
   .map-quick-rail {
     right: 22px;
+  }
+
+  .target-name-btn {
+    font-size: 13px;
+  }
+
+  .ammo-pips {
+    gap: 4px;
+  }
+
+  .ammo-pip {
+    width: 16px;
   }
 
   .bottom-deck {

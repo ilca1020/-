@@ -31,6 +31,7 @@ $LeafletJs = Escape-ClosingScript (Read-Utf8 "vendor\leaflet.js")
 $TilesJs = Strip-ModuleSyntax (Read-Utf8 "js\tiles.js")
 $WondersJs = Strip-ModuleSyntax (Read-Utf8 "js\wonders.js")
 $CodecJs = Strip-ModuleSyntax (Read-Utf8 "js\codec.js")
+$GeoHintsJs = Strip-ModuleSyntax (Read-Utf8 "js\geo-hints.js")
 $AppJs = Strip-ModuleSyntax (Read-Utf8 "js\app.js")
 
 $CombinedBundle = Escape-ClosingScript @"
@@ -45,6 +46,9 @@ $WondersJs
 
 // === codec.js ===
 $CodecJs
+
+// === geo-hints.js ===
+$GeoHintsJs
 
 // === app.js ===
 $AppJs

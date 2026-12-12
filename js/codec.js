@@ -31,6 +31,11 @@ export function bearingToLabel(deg) {
   return dirs[Math.round(deg / 45) % 8];
 }
 
+export function bearingToArrow(deg) {
+  const arrows = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'];
+  return arrows[Math.round(deg / 45) % 8];
+}
+
 export function classifyThermal(distKm, captureKm, bullseyeKm) {
   if (distKm <= bullseyeKm) {
     return { key: 'hit', label: '正中靶心', band: 'bullseye', color: '#10b981' };
@@ -38,10 +43,10 @@ export function classifyThermal(distKm, captureKm, bullseyeKm) {
   if (distKm <= captureKm) {
     return { key: 'hit', label: '成功收网', band: 'captured', color: '#10b981' };
   }
-  if (distKm <= 120) {
+  if (distKm <= 260) {
     return { key: 'hot', label: '滚烫逼近', band: 'hot', color: '#f43f5e' };
   }
-  if (distKm <= 950) {
+  if (distKm <= 1100) {
     return { key: 'warm', label: '地貌温热', band: 'warm', color: '#fb923c' };
   }
   if (distKm <= 3800) {
@@ -51,9 +56,12 @@ export function classifyThermal(distKm, captureKm, bullseyeKm) {
 }
 
 export function formatDistance(distKm) {
-  if (distKm < 1) return `${Math.max(10, Math.round(distKm * 1000))} m`;
-  if (distKm < 20) return `${distKm.toFixed(1)} km`;
-  return `${Math.round(distKm).toLocaleString('zh-CN')} km`;
+  const d = Math.max(0, Number(distKm) || 0);
+  const meters = Math.round(d * 1000);
+  if (meters < 1000) return `${meters} m`;
+  const tenths = Math.round(d * 10) / 10;
+  if (tenths < 20) return `${tenths.toFixed(1)} km`;
+  return `${Math.round(d).toLocaleString('zh-CN')} km`;
 }
 
 function bytesToBase64Url(bytes) {
@@ -85,6 +93,8 @@ export function encodeChallenge(payload) {
     r: Number(payload.captureKm) || 25,
     d: Number(payload.rotateDeg) || 0,
     m: payload.monochrome ? 1 : 0,
+    g: payload.allowGeoHints === false ? 0 : 1,
+    t: String(payload.featureTag || '').trim().slice(0, 8),
     h: String(payload.hint || '').trim().slice(0, 24),
     n: String(payload.author || '').trim().slice(0, 12),
   };
@@ -142,6 +152,8 @@ export function decodeChallengeInput(rawText) {
       bullseyeKm: Math.max(0.8, +(captureKm * 0.14).toFixed(1)),
       rotateDeg: [0, 90, 180, 270].includes(Number(obj.d)) ? Number(obj.d) : 0,
       monochrome: Boolean(obj.m),
+      allowGeoHints: obj.g !== 0,
+      featureTag: String(obj.t || '').trim().slice(0, 8),
       hint: obj.h || '仔细观察屋顶、河道或地貌纹理',
       author: obj.n || '神秘躲藏者',
       rawCode: match[0],

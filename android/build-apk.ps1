@@ -121,8 +121,9 @@ if (-not (Test-Path $Keystore)) {
   & $KeytoolExe -genkeypair -keystore $Keystore -storetype PKCS12 -alias $KeyAlias -keyalg RSA -keysize 2048 -validity 10000 -storepass $KeystorePass -keypass $KeystorePass -dname "CN=SatelliteHideAndSeek, O=OrbitGame, C=CN"
 }
 Get-ChildItem $DistDir -Filter "*.apk" -ErrorAction SilentlyContinue | Remove-Item -Force
-$OutApkCn = Join-Path $DistDir "卫星躲猫猫-v1.1.0.apk"
-$OutApkEn = Join-Path $DistDir "world-hide-and-seek-v1.1.0.apk"
+$CnTitle = -join ([char[]]@(0x536B,0x661F,0x8EB2,0x732B,0x732B))
+$OutApkCn = Join-Path $DistDir "$CnTitle-v1.2.0.apk"
+$OutApkEn = Join-Path $DistDir "world-hide-and-seek-v1.2.0.apk"
 
 & $JavaExe -jar $ApkSignerJar sign `
   --ks $Keystore `

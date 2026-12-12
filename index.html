@@ -61,6 +61,7 @@
             </svg>
           </span>
         </div>
+        <span class="scope-camo-pill is-hidden" id="scope-camo-pill">已转90°</span>
       </div>
       <div class="scope-footer">
         <div class="scope-meta-row">
@@ -108,11 +109,10 @@
       </button>
     </div>
 
-    <!-- Living Center Orbital Aiming Reticle & Shockwave Pulse (High-Contrast Dual-Stroke Halo) -->
+    <!-- Living Center Orbital Aiming Reticle & Shockwave Pulse -->
     <div class="aim-overlay" aria-hidden="true">
       <div class="radar-pulse-ring" id="radar-pulse-ring"></div>
       <svg class="aim-svg" viewBox="0 0 72 72" fill="none">
-        <!-- Dark contrast halo behind all strokes for bright desert/snow legibility -->
         <g class="aim-brackets" stroke="rgba(6, 12, 20, 0.78)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14 23V14H23"></path>
           <path d="M49 14H58V23"></path>
@@ -140,9 +140,10 @@
       </svg>
     </div>
 
-    <!-- Bottom Thumb Command Deck (Toast anchored relative to deck top: zero overlap at any deck height) -->
+    <!-- Bottom Thumb Command Deck -->
     <section class="bottom-deck" aria-label="操作面板">
       <div class="status-toast is-hidden" id="status-toast" role="status" aria-live="polite"></div>
+
       <div class="deck-status-row">
         <div class="target-header-inline">
           <button type="button" class="target-name-btn" id="btn-open-wonders" title="切换关卡或查看目标">
@@ -150,6 +151,14 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
+          </button>
+          <button type="button" class="clue-pill-btn tabular" id="btn-open-clues" title="查看或解锁位置提示词">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18h6"></path>
+              <path d="M10 22h4"></path>
+              <path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2Z"></path>
+            </svg>
+            <span id="clue-btn-label">范围提示 0/4</span>
           </button>
         </div>
         <div class="ammo-pips" id="ammo-pips" aria-label="雷达针剩余与热力状态"></div>
@@ -162,6 +171,15 @@
 
       <!-- Seek Mode Deck Body -->
       <div id="seek-deck-body">
+        <!-- Live Hierarchical Location Funnel Bar (Left click opens Clue Sheet; Right pill narrows 1 step immediately!) -->
+        <div class="live-clue-bar" id="live-clue-bar">
+          <button type="button" class="live-clue-main" id="btn-live-clue-detail">
+            <span class="live-clue-tag" id="live-clue-tag">特征暗号</span>
+            <span class="live-clue-text" id="live-clue-text">观察地表纹理与建筑形态锁定位点</span>
+          </button>
+          <button type="button" class="live-clue-action" id="btn-quick-narrow">缩小范围</button>
+        </div>
+
         <div class="ping-strip is-empty" id="ping-strip" aria-label="雷达探测记录"></div>
 
         <div class="slice-bar is-hidden" id="slice-bar">
@@ -220,12 +238,12 @@
       </div>
     </section>
 
-    <!-- Sheet 1: Hide Camouflage & Share Setup -->
+    <!-- Sheet 1: Hide Camouflage & Location Prompt Setup -->
     <div class="sheet-backdrop is-hidden" id="sheet-hide-setup" role="dialog" aria-modal="true" aria-labelledby="hide-sheet-title">
       <div class="sheet-panel">
         <div class="sheet-handle" aria-hidden="true"></div>
         <div class="sheet-header">
-          <h2 class="sheet-title" id="hide-sheet-title">布置藏身伪装与暗号</h2>
+          <h2 class="sheet-title" id="hide-sheet-title">布置藏身伪装与位置提示</h2>
           <button type="button" class="icon-close-btn" data-close-sheet="sheet-hide-setup" aria-label="关闭面板">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -241,9 +259,14 @@
         <div class="preview-row">
           <canvas id="hide-preview-canvas" class="hide-preview-canvas" width="256" height="256"></canvas>
           <div class="preview-meta">
-            <p class="preview-note">左侧是抓捕者初始能看到的局部无字卫星视野，真实经纬度已自动隐藏。</p>
+            <p class="preview-note" id="auto-geo-preview">系统将自动为找方生成渐进大洲与邻近省市提示词，既不直接剧透坐标，又让朋友有迹可循。</p>
             <span class="scope-pill tabular" id="hide-preview-coord">Z16 局部侦察窗</span>
           </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">快捷位置特征提示词（点选一项帮朋友缩小联想范围）</span>
+          <div class="tag-chip-grid" id="feature-tag-grid"></div>
         </div>
 
         <div class="field-group">
@@ -251,7 +274,7 @@
             <label class="field-label" for="input-hide-hint">留一句暗号提示（选填）</label>
             <span class="char-counter tabular" id="hint-char-counter">0 / 24</span>
           </div>
-          <input type="text" id="input-hide-hint" class="text-input" maxlength="24" placeholder="例如：沙漠边上的神秘圆形屋顶" />
+          <input type="text" id="input-hide-hint" class="text-input" maxlength="24" placeholder="例如：江边像帆船一样的蓝色屋顶" />
         </div>
 
         <div class="field-group">
@@ -269,10 +292,14 @@
         </div>
 
         <div class="field-group">
-          <span class="field-label">反侦察视觉干扰</span>
+          <span class="field-label">提示辅助与反侦察设置</span>
           <div class="toggle-grid">
+            <button type="button" class="toggle-btn" id="toggle-geohint" aria-pressed="true">
+              <span>邻近省市提示</span>
+              <span id="geohint-label">开</span>
+            </button>
             <button type="button" class="toggle-btn" id="toggle-rotate" aria-pressed="false">
-              <span>方向打乱</span>
+              <span>线索图旋转</span>
               <span class="tabular" id="rotate-label">0°</span>
             </button>
             <button type="button" class="toggle-btn" id="toggle-mono" aria-pressed="false">
@@ -403,28 +430,51 @@
           <li class="guide-step">
             <span class="guide-num tabular">1</span>
             <div>
-              <p class="guide-step-title">点击左上角侦察镜观察地貌</p>
-              <p class="guide-step-desc">全球卫星图已隐藏一切地名与道路文字。轻点左上角侦察镜可放大细节、查看动态比例尺，并随探针逐步解锁街区与山川视野。</p>
+              <p class="guide-step-title">看侦察镜 + 点「位置提示」拿线索</p>
+              <p class="guide-step-desc">轻点左上角侦察镜可放大细节与比例尺；找不到头绪时点击底部「位置提示」，可免费逐级获取大洲气候带、具体省市邻近词与大致搜寻圈。</p>
             </div>
           </li>
           <li class="guide-step">
             <span class="guide-num tabular">2</span>
             <div>
-              <p class="guide-step-title">中央准星瞄准 · 冷热雷达与迷雾切割</p>
-              <p class="guide-step-desc">自由拖拽缩放地球不会误触。用 6 发雷达针测距追热（160 km 内开启测距环），配合 2 次南北/东西迷雾切割步步封锁半个地球。</p>
+              <p class="guide-step-title">雷达针自带距离与方向箭头</p>
+              <p class="guide-step-desc">每投下一枚雷达针，地图钉上方会直接标出距目标真实公里数与方位箭头（300 km 内自动绘出精确测距环），配合迷雾切割迅速锁定目标。</p>
             </div>
           </li>
           <li class="guide-step">
             <span class="guide-num tabular">3</span>
             <div>
               <p class="guide-step-title">切至「我来躲藏」与好友对战</p>
-              <p class="guide-step-desc">躲到地球任何奇特屋顶或岛屿，设置方向旋转或黑白伪装，直接把手机递给身旁朋友抓，或一键分享加密暗号口令发到微信群。</p>
+              <p class="guide-step-desc">躲到地球任何屋顶或岛屿，点选位置特征词并写下暗号，既可同手机递给朋友抓，也能一键复制加密口令发到微信群。</p>
             </div>
           </li>
         </ol>
 
         <div class="sheet-btn-stack">
           <button type="button" class="btn-primary" data-close-sheet="sheet-help">知道了，立即开始</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sheet 6: Progressive Location Prompt Clues Drawer -->
+    <div class="sheet-backdrop is-hidden" id="sheet-clues" role="dialog" aria-modal="true" aria-labelledby="clues-sheet-title">
+      <div class="sheet-panel">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title" id="clues-sheet-title">范围逐级缩小提示</h2>
+          <button type="button" class="icon-close-btn" data-close-sheet="sheet-clues" aria-label="关闭面板">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="clue-cards-list" id="clue-cards-list"></div>
+
+        <div class="sheet-btn-stack">
+          <button type="button" class="btn-primary" id="btn-unlock-next-clue">免费缩小一级范围</button>
+          <button type="button" class="btn-secondary is-hidden" id="btn-fly-search-zone">镜头飞往大致搜寻圈</button>
         </div>
       </div>
     </div>

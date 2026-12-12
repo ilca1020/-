@@ -34,7 +34,7 @@
 
 下载已签名的轻量安卓安装包，发送到手机直接安装（兼容 Android 7.0 ~ Android 15+）：
 
-- [`dist/world-hide-and-seek-v1.1.0.apk`](dist/world-hide-and-seek-v1.1.0.apk)（中文副本：[`dist/卫星躲猫猫-v1.1.0.apk`](dist/卫星躲猫猫-v1.1.0.apk)）
+- [`dist/world-hide-and-seek-v1.2.0.apk`](dist/world-hide-and-seek-v1.2.0.apk)（中文副本：[`dist/卫星躲猫猫-v1.2.0.apk`](dist/卫星躲猫猫-v1.2.0.apk)）
 
 > 提示：若通过微信「文件传输助手」发送 APK，微信会自动在文件名末尾追加 `.1`（变成 `.apk.1`），在手机文件管理中删掉末尾 `.1` 即可正常安装。
 
@@ -79,8 +79,8 @@ world-hide-and-seek/
 ├── dist/
 │   ├── world-hide-and-seek.html          # 单文件双击即玩 HTML
 │   ├── 卫星躲猫猫-单文件版.html            # 单文件中文名副本
-│   ├── world-hide-and-seek-v1.1.0.apk    # Android 安装包
-│   └── 卫星躲猫猫-v1.1.0.apk              # Android 中文名副本
+│   ├── world-hide-and-seek-v1.2.0.apk    # Android 安装包
+│   └── 卫星躲猫猫-v1.2.0.apk              # Android 中文名副本
 └── start-server.ps1            # 零依赖 Windows PowerShell 本地预览服务
 ```
 
