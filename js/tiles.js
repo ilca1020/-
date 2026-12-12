@@ -222,8 +222,85 @@ export function createHybridSatelliteLayer(L) {
   return new HybridLayer('', {
     minZoom: 2,
     maxZoom: 18,
+    zIndex: 1,
     keepBuffer: 3,
     updateWhenZooming: false,
+  });
+}
+
+export function getOverlayLabelUrls(rawX, y, z) {
+  const n = Math.pow(2, z);
+  const x = ((rawX % n) + n) % n;
+  const sub = ((x + y) & 3) + 1;
+  // Amap style=8 transparent overlay: national/provincial borders + Chinese country/province/city names
+  const amapOverlayUrl = `https://webst0${sub}.is.autonavi.com/appmaptile?style=8&x=${x}&y=${y}&z=${z}`;
+  // Overseas high-zoom transparent overlay: national/state borders + city/place names aligned to WGS-84
+  const esriBoundariesUrl = `https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/${z}/${y}/${x}`;
+  const cartoSub = ['a', 'b', 'c', 'd'][(x + y) & 3];
+  const cartoLabelsUrl = `https://${cartoSub}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/${z}/${x}/${y}@2x.png`;
+
+  if (z <= 8) {
+    return [amapOverlayUrl, esriBoundariesUrl, cartoLabelsUrl];
+  }
+  const { lng, lat } = tileCenterLngLat(x, y, z);
+  if (isPointInChina(lng, lat)) {
+    return [amapOverlayUrl, esriBoundariesUrl];
+  }
+  return [esriBoundariesUrl, cartoLabelsUrl];
+}
+
+/**
+ * Create a toggleable transparent TileLayer showing national/provincial borders and country/place names.
+ * Note: Clue Scope (<canvas>) never uses this layer so hiding-spot snapshots remain pure unlabeled puzzles.
+ */
+export function createBoundariesLabelsLayer(L) {
+  const LabelsLayer = L.TileLayer.extend({
+    createTile(coords, done) {
+      const tile = document.createElement('img');
+      tile.alt = '';
+      tile.setAttribute('role', 'presentation');
+      tile.crossOrigin = 'anonymous';
+      tile.className = 'leaflet-tile';
+
+      const n = Math.pow(2, coords.z);
+      if (coords.y < 0 || coords.y >= n) {
+        setTimeout(() => done(null, tile), 0);
+        return tile;
+      }
+
+      const urls = getOverlayLabelUrls(coords.x, coords.y, coords.z);
+      let idx = 0;
+
+      const tryNext = () => {
+        idx += 1;
+        if (idx < urls.length) {
+          tile.src = urls[idx];
+        } else {
+          done(null, tile);
+        }
+      };
+
+      tile.onload = () => {
+        done(null, tile);
+      };
+
+      tile.onerror = () => {
+        tryNext();
+      };
+
+      tile.src = urls[0];
+      return tile;
+    },
+  });
+
+  return new LabelsLayer('', {
+    minZoom: 2,
+    maxZoom: 18,
+    zIndex: 2,
+    opacity: 0.94,
+    keepBuffer: 2,
+    updateWhenZooming: false,
+    interactive: false,
   });
 }
 

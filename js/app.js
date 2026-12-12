@@ -1,4 +1,8 @@
-import { createHybridSatelliteLayer, renderClueCanvas } from './tiles.js';
+import {
+  createHybridSatelliteLayer,
+  createBoundariesLabelsLayer,
+  renderClueCanvas,
+} from './tiles.js';
 import { SATELLITE_WONDERS, wgs84ToGcj02 } from './wonders.js';
 import {
   haversineKm,
@@ -19,6 +23,24 @@ const MAX_PINS = 6;
 const MAX_FOG = 2;
 const RANGE_RING_THRESHOLD_KM = 300;
 const STORAGE_SOLVED_KEY = 'whs_solved_wonders_v1';
+const STORAGE_LABELS_KEY = 'whs_show_borders_labels_v1';
+
+function loadShowLabelsPref() {
+  try {
+    const raw = localStorage.getItem(STORAGE_LABELS_KEY);
+    return raw === null ? true : raw === '1';
+  } catch {
+    return true;
+  }
+}
+
+function saveShowLabelsPref(enabled) {
+  try {
+    localStorage.setItem(STORAGE_LABELS_KEY, enabled ? '1' : '0');
+  } catch {
+    // Ignore storage restriction
+  }
+}
 
 const INSPIRATION_SPOTS = [
   { name: '山东青岛五四广场海湾', tag: '沿海海岛', ...wgs84ToGcj02(36.0638, 120.3863), zoom: 16 },
@@ -130,6 +152,7 @@ const state = {
   fogLeft: MAX_FOG,
   roundOver: false,
   roundWon: false,
+  showBordersLabels: loadShowLabelsPref(),
   solvedSet: loadSolvedSet(),
   inspirationIdx: 0,
   draftHide: {
@@ -172,6 +195,8 @@ const el = {
   btnZoomIn: document.getElementById('btn-zoom-in'),
   btnZoomOut: document.getElementById('btn-zoom-out'),
   btnResetGlobe: document.getElementById('btn-reset-globe'),
+  btnToggleLabels: document.getElementById('btn-toggle-labels'),
+  labelsToggleText: document.getElementById('labels-toggle-text'),
   toast: document.getElementById('status-toast'),
 
   btnOpenWonders: document.getElementById('btn-open-wonders'),
@@ -278,6 +303,19 @@ const map = L.map('map', {
 });
 
 createHybridSatelliteLayer(L).addTo(map);
+const boundariesLabelsLayer = createBoundariesLabelsLayer(L);
+if (state.showBordersLabels) {
+  boundariesLabelsLayer.addTo(map);
+}
+
+function syncLabelsToggleUI() {
+  if (!el.btnToggleLabels) return;
+  el.btnToggleLabels.setAttribute('aria-pressed', state.showBordersLabels ? 'true' : 'false');
+  if (el.labelsToggleText) {
+    el.labelsToggleText.textContent = state.showBordersLabels ? '地名' : '无字';
+  }
+}
+syncLabelsToggleUI();
 
 const fogLayerGroup = L.layerGroup().addTo(map);
 const beaconLayerGroup = L.layerGroup().addTo(map);
@@ -1203,6 +1241,24 @@ el.btnZoomIn.addEventListener('click', () => map.zoomIn());
 el.btnZoomOut.addEventListener('click', () => map.zoomOut());
 el.btnResetGlobe.addEventListener('click', () => {
   map.flyTo([24, 30], 3, { duration: 0.75 });
+});
+
+el.btnToggleLabels.addEventListener('click', () => {
+  state.showBordersLabels = !state.showBordersLabels;
+  saveShowLabelsPref(state.showBordersLabels);
+  if (state.showBordersLabels) {
+    if (!map.hasLayer(boundariesLabelsLayer)) {
+      boundariesLabelsLayer.addTo(map);
+    }
+    showToast('已开启：国界、省界与国家/城市地名标注');
+  } else {
+    if (map.hasLayer(boundariesLabelsLayer)) {
+      map.removeLayer(boundariesLabelsLayer);
+    }
+    showToast('已关闭标注：切换为纯净无字卫星地球');
+  }
+  triggerHaptic(14);
+  syncLabelsToggleUI();
 });
 
 el.btnOpenWonders.addEventListener('click', () => {
