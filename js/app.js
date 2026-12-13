@@ -3,6 +3,7 @@ import {
   createBoundariesLabelsLayer,
   renderClueCanvas,
 } from './tiles.js';
+import { createChineseWorldAtlasLayer } from './world-atlas.js';
 import { SATELLITE_WONDERS, wgs84ToGcj02 } from './wonders.js';
 import {
   haversineKm,
@@ -304,8 +305,10 @@ const map = L.map('map', {
 
 createHybridSatelliteLayer(L).addTo(map);
 const boundariesLabelsLayer = createBoundariesLabelsLayer(L);
+const chineseWorldAtlasLayer = createChineseWorldAtlasLayer(L);
 if (state.showBordersLabels) {
   boundariesLabelsLayer.addTo(map);
+  chineseWorldAtlasLayer.addTo(map);
 }
 
 function syncLabelsToggleUI() {
@@ -1250,10 +1253,16 @@ el.btnToggleLabels.addEventListener('click', () => {
     if (!map.hasLayer(boundariesLabelsLayer)) {
       boundariesLabelsLayer.addTo(map);
     }
-    showToast('已开启：国界、省界与国家/城市地名标注');
+    if (!map.hasLayer(chineseWorldAtlasLayer)) {
+      chineseWorldAtlasLayer.addTo(map);
+    }
+    showToast('已开启世界地图标注：大洲、国家、省/州界与地名');
   } else {
     if (map.hasLayer(boundariesLabelsLayer)) {
       map.removeLayer(boundariesLabelsLayer);
+    }
+    if (map.hasLayer(chineseWorldAtlasLayer)) {
+      map.removeLayer(chineseWorldAtlasLayer);
     }
     showToast('已关闭标注：切换为纯净无字卫星地球');
   }

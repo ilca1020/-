@@ -239,14 +239,13 @@ export function getOverlayLabelUrls(rawX, y, z) {
   const cartoSub = ['a', 'b', 'c', 'd'][(x + y) & 3];
   const cartoLabelsUrl = `https://${cartoSub}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/${z}/${x}/${y}@2x.png`;
 
-  if (z <= 8) {
-    return [amapOverlayUrl, esriBoundariesUrl, cartoLabelsUrl];
+  if (z >= 5) {
+    const { lng, lat } = tileCenterLngLat(x, y, z);
+    if (isPointInChina(lng, lat)) {
+      return [amapOverlayUrl, esriBoundariesUrl];
+    }
   }
-  const { lng, lat } = tileCenterLngLat(x, y, z);
-  if (isPointInChina(lng, lat)) {
-    return [amapOverlayUrl, esriBoundariesUrl];
-  }
-  return [esriBoundariesUrl, cartoLabelsUrl];
+  return [esriBoundariesUrl, cartoLabelsUrl, amapOverlayUrl];
 }
 
 /**
@@ -259,7 +258,6 @@ export function createBoundariesLabelsLayer(L) {
       const tile = document.createElement('img');
       tile.alt = '';
       tile.setAttribute('role', 'presentation');
-      tile.crossOrigin = 'anonymous';
       tile.className = 'leaflet-tile';
 
       const n = Math.pow(2, coords.z);
