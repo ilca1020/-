@@ -1131,13 +1131,14 @@ button:disabled {
 
 .altitude-btn {
   min-height: 36px;
-  padding: 7px 4px;
+  padding: 7px 3px;
   border-radius: 8px;
   background: var(--bg-elevated);
   color: var(--ink-secondary);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   text-align: center;
+  white-space: nowrap;
   transition: background-color 160ms ease-out, color 160ms ease-out;
 }
 
@@ -3185,21 +3186,21 @@ function createHybridSatelliteLayer(L) {
 function getOverlayLabelUrls(rawX, y, z) {
   const n = Math.pow(2, z);
   const x = ((rawX % n) + n) % n;
-  const sub = ((x + y) & 3) + 1;
-  // Amap style=8 transparent overlay: national/provincial borders + Chinese country/province/city names
-  const amapOverlayUrl = `https://webst0${sub}.is.autonavi.com/appmaptile?style=8&x=${x}&y=${y}&z=${z}`;
-  // Overseas high-zoom transparent overlay: national/state borders + city/place names aligned to WGS-84
-  const esriBoundariesUrl = `https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/${z}/${y}/${x}`;
-  const cartoSub = ['a', 'b', 'c', 'd'][(x + y) & 3];
-  const cartoLabelsUrl = `https://${cartoSub}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/${z}/${x}/${y}@2x.png`;
+  const amapSub = ((x + y) & 3) + 1;
+  const bingSub = (x + y) & 3;
+  const qk = toQuadKey(x, y, z);
+  // Amap style=8 transparent overlay: national/provincial borders + Chinese province/city names (GCJ-02 aligned in China)
+  const amapOverlayUrl = `https://webst0${amapSub}.is.autonavi.com/appmaptile?style=8&x=${x}&y=${y}&z=${z}`;
+  // Bing transparent hybrid overlay (mkt=zh-CN): keyless, zero watermark, national/state borders + Chinese labels (WGS-84 aligned overseas)
+  const bingHoUrl = `https://ecn.t${bingSub}.tiles.virtualearth.net/tiles/ho${qk}.png?g=1&mkt=zh-CN`;
 
-  if (z >= 5) {
+  if (z >= 3) {
     const { lng, lat } = tileCenterLngLat(x, y, z);
     if (isPointInChina(lng, lat)) {
-      return [amapOverlayUrl, esriBoundariesUrl];
+      return [amapOverlayUrl, bingHoUrl];
     }
   }
-  return [esriBoundariesUrl, cartoLabelsUrl, amapOverlayUrl];
+  return [bingHoUrl, amapOverlayUrl];
 }
 
 /**

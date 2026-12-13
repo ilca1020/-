@@ -5,6 +5,9 @@ android/*.keystore
 android/build/
 dist/*.idsig
 
+# Local promotional videos (keep Git repository lightweight; attach to GitHub Releases if desired)
+dist/*.mp4
+
 # Local Impeccable scratch / live configs
 .impeccable/
 
