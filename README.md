@@ -84,9 +84,9 @@
 ## 快速开始（4 种免费游玩方式）
 
 ### 方式一：浏览器直接在线玩（GitHub Pages）
-启用本仓库 GitHub Pages（进入 [Settings → Pages](https://github.com/ilca1020/game/settings/pages) → `Deploy from a branch` → 选择 `main` / `/ (root)` 保存）后，1 分钟内即可通过下方永久免费链接在手机微信或浏览器直接开玩，并支持一键分享 `#c=whs1...` 直达暗号链接：
+启用本仓库 GitHub Pages（进入 [Settings → Pages](https://github.com/ilca1020/-/settings/pages) → `Deploy from a branch` → 选择 `main` / `/ (root)` 保存）后，1 分钟内即可通过下方永久免费链接在手机微信或浏览器直接开玩，并支持一键分享 `#c=whs1...` 直达暗号链接：
 
-- **在线试玩地址**：https://ilca1020.github.io/game/
+- **在线试玩地址**：https://ilca1020.github.io/-/
 
 ### 方式二：单文件 HTML 双击即玩（零依赖离线包）
 直接下载仓库中已打包好的单文件 HTML，在电脑或手机浏览器打开即可运行（所有 JS/CSS/Leaflet 均已内联，无需服务器）：
@@ -112,7 +112,7 @@ powershell -ExecutionPolicy Bypass -File .\start-server.ps1 -Port 8765
 ## 项目结构
 
 ```text
-game/
+world-hide-and-seek/
 ├── index.html                           # 移动端优先主入口页面
 ├── styles.css                           # 轨道侦察仪深色 HUD 视觉与响应式样式
 ├── js/
